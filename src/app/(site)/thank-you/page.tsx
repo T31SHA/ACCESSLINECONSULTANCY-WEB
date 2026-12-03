@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 export default async function ThankYouPage() {
   const { calUrl } = await getSiteSettings();
   return (
-    <section className="container-site section">
+    <section className="container-site section pt-[calc(var(--section-y)+84px)]">
       <p className="eyebrow text-[var(--fg-muted)]">Brief received</p>
       <h1 className="mt-6 max-w-[14ch] text-display">Thank you. We&apos;re on it.</h1>
       <p className="mt-8 max-w-[52ch] text-lg text-[var(--fg-muted)]">A senior consultant will reply personally. Check your inbox for a confirmation.</p>

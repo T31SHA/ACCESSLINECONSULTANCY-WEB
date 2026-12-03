@@ -47,7 +47,7 @@ export default async function HomePage() {
         <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.04]" />
         <div aria-hidden className="pointer-events-none absolute -left-40 -top-48 -z-10 size-[560px] rounded-full bg-accent-400/25 blur-[130px]" />
         <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-20%] -z-10 size-[460px] rounded-full bg-forest-500/40 blur-[110px]" />
-        <div className="container-site relative flex flex-col gap-12 pb-10 pt-10 md:gap-16 md:pt-16">
+        <div className="container-site relative flex flex-col gap-12 pb-10 pt-[124px] md:gap-16 md:pt-[148px]">
           {/* Meta row: positioning + scope, single line from sm up (a re-wrap on font swap would shift the hero). */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
             <Overline className="whitespace-nowrap">{site.positioning}</Overline>
