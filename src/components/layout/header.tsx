@@ -68,15 +68,17 @@ export function Header({ services }: { services: NavService[] }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled
-          ? "border-[var(--line)] bg-[color-mix(in_oklab,var(--surface)_82%,transparent)] shadow-[0_1px_0_rgb(15_23_20/0.04)] backdrop-blur-md backdrop-saturate-150"
-          : "border-transparent bg-[var(--surface)]",
-      )}
-    >
-      <div className="container-site flex h-[72px] items-center justify-between gap-6">
+    // Floating glass pill: the header overlaps the top of every page (-mb = its own height) so each dark hero runs
+    // under it; heroes add the same 84px to their top padding (see PageHero / home hero / HEADER_OFFSET).
+    <header className="pointer-events-none sticky top-0 z-50 -mb-[84px] h-[84px] px-3 pt-3 md:px-4">
+      <div
+        className={cn(
+          "pointer-events-auto relative mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-6 rounded-pill border pl-5 pr-2.5 transition-[background-color,border-color,box-shadow] duration-300 md:pl-7",
+          scrolled
+            ? "border-[rgb(15_23_20/0.08)] bg-[rgb(248_247_243/0.86)] shadow-[0_10px_40px_-12px_rgb(9_34_22/0.35)] backdrop-blur-xl backdrop-saturate-150"
+            : "border-[rgb(255_255_255/0.5)] bg-[rgb(248_247_243/0.94)] shadow-[0_8px_30px_-14px_rgb(9_34_22/0.45)] backdrop-blur-xl",
+        )}
+      >
         <Link href="/" aria-label={`${site.name} home`} className="text-black">
           <Logo />
         </Link>
@@ -188,8 +190,8 @@ export function Header({ services }: { services: NavService[] }) {
           {menuMounted && <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} returnFocusRef={menuButtonRef} />}
         </div>
       </div>
-      {/* Reading-progress hairline: reinforces the instrument/readout motif already used in the hero. */}
-      <div aria-hidden className="absolute inset-x-0 -bottom-px h-px bg-[var(--line)]">
+      {/* Reading progress: a 2px amber line pinned to the very top of the viewport. */}
+      <div aria-hidden className="fixed inset-x-0 top-0 h-0.5">
         <div
           className="h-full bg-accent-400 motion-reduce:transition-none"
           style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}

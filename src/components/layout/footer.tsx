@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { LinkedInIcon } from "@/components/ui/icons";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { LazyFooterField } from "./lazy-footer-field";
 import { Logo } from "./logo";
 
 const company = [
@@ -18,12 +19,16 @@ type Props = { services: { slug: string; title: string }[]; industryCount: numbe
 export function Footer({ services, industryCount, socials }: Props) {
   const year = new Date().getFullYear();
   return (
-    <footer className="theme-dark grain relative overflow-hidden bg-[var(--surface)] text-[var(--fg)]">
-      <div className="container-site pt-20 pb-10 md:pt-28">
+    <footer className="theme-dark grain relative isolate overflow-hidden bg-[var(--surface)] text-[var(--fg)]">
+      {/* Interactive dot field (was its own "Have something to say?" band, which doubled every page's CTA).
+          CSS dot grid shows until/unless the canvas draws; masked so it fades out behind the link columns. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background-image:radial-gradient(rgb(207_224_214/0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,transparent,black_55%)]" />
+      <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_55%)]"><LazyFooterField /></div>
+      <div className="container-site relative pt-20 pb-10 md:pt-28">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link href="/" className="text-white" aria-label={`${site.name} home`}><Logo /></Link>
-            <p className="mt-6 max-w-sm font-display text-h3 font-medium">{site.tagline}</p>
+            <p className="mt-6 max-w-sm font-display text-h3 font-medium"><em className="text-accent-400">{site.tagline}</em></p>
             <p className="mt-4 max-w-sm text-[var(--fg-muted)]">{site.positioning}</p>
             <div className="mt-8 max-w-sm">
               <h2 className="eyebrow mb-3 font-sans text-[var(--fg-muted)]">Insights, monthly</h2>

@@ -45,8 +45,8 @@
 
   /* Radius */
   --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
 
   /* Breakpoints */
@@ -122,7 +122,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 104px;
   }
   body {
     background: var(--surface);
@@ -209,6 +209,130 @@
     mask-position: center;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
+  }
+}
+
+/* ── Liquid buttons ─────────────────────────────────────────────────
+   Adapted from the liquid-buttons reference (three.js glass pills) to pure CSS, so it adds no JavaScript:
+   · hover: the pill lifts and a new colour rises from its base (the "dome")
+   · press: it squashes like a slam, and a ring ripples out
+   · glass: a top gloss over the fill
+   Only transform, opacity, outline and colour animate, which keeps it off the main thread. */
+@layer components {
+  .liquid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transform-origin: 50% 100%;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: var(--liquid-shadow-rest);
+    transition:
+      transform 480ms var(--ease-out-expo),
+      box-shadow 480ms var(--ease-out-expo),
+      color 360ms ease,
+      background-color 360ms ease,
+      border-color 360ms ease;
+  }
+  /* The colour dome: starts as a point on the base edge and grows past every corner of the pill. */
+  .liquid::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: 50%;
+    top: 100%;
+    width: 260%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--liquid-fill);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 700ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  /* Glass gloss, drawn above the dome and below the label. */
+  .liquid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(255 255 255 / var(--liquid-gloss)) 0%, rgb(255 255 255 / 0) 52%);
+    pointer-events: none;
+  }
+  .liquid:hover,
+  .liquid:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--liquid-shadow-lift);
+  }
+  .liquid:hover::before,
+  .liquid:focus-visible::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  /* Press: squash from the base, then ripple. Declared after :hover so it wins while both apply. */
+  .liquid:active {
+    transform: translateY(1px) scale(1.035, 0.9);
+    transition-duration: 110ms;
+    animation: liquid-ripple 560ms var(--ease-out-expo);
+  }
+
+  .liquid-primary {
+    --liquid-fill: var(--color-forest-700);
+    --liquid-ink-on-fill: var(--color-sand-50);
+    --liquid-ring: rgb(239 160 75 / 0.6);
+    --liquid-gloss: 0.38;
+    --liquid-shadow-rest:
+      inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(15 23 20 / 0.14), 0 8px 20px -12px rgb(224 130 40 / 0.75);
+    --liquid-shadow-lift:
+      inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(15 23 20 / 0.14), 0 18px 30px -14px rgb(224 130 40 / 0.7);
+    background-color: var(--color-accent-400);
+    color: var(--color-ink-950);
+  }
+  /* On dark sections the dome is cream with ink text, so it stays readable and still changes colour. */
+  .theme-forest .liquid-primary,
+  .theme-dark .liquid-primary {
+    --liquid-fill: var(--color-sand-50);
+    --liquid-ink-on-fill: var(--color-ink-950);
+  }
+  .liquid-primary:hover,
+  .liquid-primary:focus-visible,
+  .liquid-primary:active {
+    color: var(--liquid-ink-on-fill);
+  }
+
+  .liquid-outline {
+    --liquid-fill: var(--fg);
+    --liquid-ring: color-mix(in oklab, var(--fg) 40%, transparent);
+    --liquid-gloss: 0.14;
+    --liquid-shadow-rest: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 0 0 0 transparent;
+    --liquid-shadow-lift:
+      inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -2px 0 rgb(0 0 0 / 0.1), 0 18px 30px -16px rgb(0 0 0 / 0.5);
+    background-color: transparent;
+    color: var(--fg);
+  }
+  .liquid-outline:hover,
+  .liquid-outline:focus-visible,
+  .liquid-outline:active {
+    color: var(--surface);
+  }
+}
+
+@keyframes liquid-ripple {
+  from { outline: 2px solid var(--liquid-ring); outline-offset: 0px; }
+  to { outline: 2px solid transparent; outline-offset: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid,
+  .liquid::before,
+  .liquid::after {
+    transition-duration: 0.01ms !important;
+  }
+  .liquid:hover,
+  .liquid:focus-visible,
+  .liquid:active {
+    transform: none;
+  }
+  .liquid:active {
+    animation: none;
   }
 }
 
