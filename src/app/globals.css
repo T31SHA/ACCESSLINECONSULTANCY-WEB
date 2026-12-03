@@ -142,6 +142,8 @@
   h3, h4 { font-weight: 560; }
   /* Italic serif accent inside headlines: <em> in any heading. */
   :is(h1, h2, h3, blockquote) em { font-style: italic; font-weight: 400; }
+  /* Any italic set in the display face uses the separately loaded italic file. */
+  :is(h1, h2, h3, h4, blockquote) em, .font-display.italic { font-family: var(--font-fraunces-italic), var(--font-display); }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-mint-200); color: var(--color-ink-950); }
 
