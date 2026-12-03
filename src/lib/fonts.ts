@@ -1,15 +1,18 @@
 import localFont from "next/font/local";
 
 // Self-hosted, vendored WOFF2 (OFL; latin subset, variable axes).
-// Fraunces: editorial display serif (wght + opsz axes; italic used for accent words).
+// Fraunces: editorial display serif (wght axis only, ~36 KB; italic face loaded separately for accents).
 // Manrope: body + UI sans. IBM Plex Mono: figures and data only (stats, metrics).
 export const fraunces = localFont({
-  src: [
-    { path: "../fonts/fraunces-latin-var.woff2", weight: "100 900", style: "normal" },
-    { path: "../fonts/fraunces-latin-var-italic.woff2", weight: "100 900", style: "italic" },
-  ],
+  src: "../fonts/fraunces-latin-var.woff2", weight: "100 900", style: "normal",
   variable: "--font-fraunces", display: "swap", preload: true,
   // Metric-matched fallback keeps the swap from re-wrapping headlines (CLS).
+  adjustFontFallback: "Times New Roman",
+});
+// Italic accents only (<em> in headings, numerals). Separate face, not preloaded, so it never competes with LCP.
+export const frauncesItalic = localFont({
+  src: "../fonts/fraunces-latin-var-italic.woff2", weight: "100 900", style: "italic",
+  variable: "--font-fraunces-italic", display: "swap", preload: false,
   adjustFontFallback: "Times New Roman",
 });
 export const manrope = localFont({
