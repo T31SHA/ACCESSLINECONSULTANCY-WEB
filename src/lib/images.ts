@@ -144,10 +144,23 @@ export const industryImages: Partial<Record<string, SiteImage>> = {
 /** Featured case study → photo (used only when the CMS entry has no image of its own). */
 export const caseStudyImages: Partial<Record<string, SiteImage>> = {
   "national-immunisation-drive": images["work-case-study-media-production"],
+  "fintech-market-entry": images["industry-financial-services"],
+  "county-climate-dialogues": images["industry-environment-sustainability"],
 };
 
 /** Fallback for insight posts without their own image. */
 export const defaultPostImage = images["insights-press-microphones"];
+
+/** Category → fallback photo, so a row of insight cards without CMS images doesn't repeat one picture. */
+const postCategoryImages: Partial<Record<string, SiteImage>> = {
+  media: images["insights-press-microphones"],
+  sbcc: images["service-sbcc"],
+  brand: images["service-strategic-communications"],
+  research: images["service-research-market-intelligence"],
+  events: images["service-events-experiential"],
+};
+export const postImageFor = (category?: string): SiteImage =>
+  (category && postCategoryImages[category.toLowerCase()]) || defaultPostImage;
 
 /** Unique photographer credits, in manifest order (for the Photo credits note). */
 export const photoCredits = Object.values(images as Record<string, SiteImage>).reduce<SiteImage["credit"][]>(

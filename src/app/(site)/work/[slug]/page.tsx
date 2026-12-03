@@ -56,7 +56,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <h2 className="readout flex items-center gap-3 self-start text-[var(--fg-muted)] lg:col-span-3">
           <span className="text-[var(--fg)]">01</span><span aria-hidden className="h-px w-8 bg-current opacity-40" />The challenge
         </h2>
-        <p className="font-display text-h3 font-bold lg:col-span-9" data-reveal>{c.challenge}</p>
+        <p className="font-display text-h3 font-medium lg:col-span-9" data-reveal>{c.challenge}</p>
       </section>
 
       <section className="container-site grid gap-8 pb-[var(--section-y)] lg:grid-cols-12 lg:gap-12">
@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
           {c.quote && (
             <figure className="mt-24 max-w-4xl">
-              <blockquote className="font-display text-h2 font-bold">&ldquo;{c.quote.text}&rdquo;</blockquote>
+              <blockquote className="font-display text-h2 font-medium">&ldquo;{c.quote.text}&rdquo;</blockquote>
               <figcaption className="mt-6 text-[var(--fg-muted)]">{c.quote.author}, {c.quote.role}</figcaption>
             </figure>
           )}
@@ -102,7 +102,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <div className="container-site flex items-center justify-between gap-8 py-16">
             <div>
               <p className="eyebrow text-[var(--fg-muted)]">Next case study</p>
-              <p className="mt-4 font-display text-h2 font-bold group-hover:underline group-hover:underline-offset-8">{next.title}</p>
+              <p className="mt-4 font-display text-h2 font-medium group-hover:underline group-hover:underline-offset-8">{next.title}</p>
             </div>
             <ArrowRight aria-hidden strokeWidth={1.5} className="size-12 shrink-0 transition-transform group-hover:translate-x-2" />
           </div>

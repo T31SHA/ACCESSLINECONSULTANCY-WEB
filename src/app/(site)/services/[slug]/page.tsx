@@ -51,14 +51,14 @@ export default async function ServicePage({ params }: Props) {
           <p className="readout flex items-center gap-3 text-[var(--fg-muted)]">
             <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-[var(--fg-muted)]" />The problem
           </p>
-          <p className="mt-6 font-display text-h3 font-bold">{s.problem}</p>
+          <p className="mt-6 font-display text-h3 font-medium">{s.problem}</p>
         </div>
         <div className="theme-forest relative overflow-hidden rounded-lg bg-[var(--surface)] p-8 text-[var(--fg)] md:p-12" data-reveal>
           <div aria-hidden className="topo pointer-events-none absolute inset-0 text-sand-50 opacity-[0.05]" />
           <p className="readout relative flex items-center gap-3 text-accent-400">
             <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-accent-400" />The outcome
           </p>
-          <p className="relative mt-6 font-display text-h3 font-bold">{s.outcome}</p>
+          <p className="relative mt-6 font-display text-h3 font-medium">{s.outcome}</p>
         </div>
       </section>
 

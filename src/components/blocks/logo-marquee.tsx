@@ -11,7 +11,7 @@ export function LogoMarquee({ logos, label = "Trusted by organisations across Af
           {l.src ? (
             <Image src={l.src} alt={hidden ? "" : l.name} width={140} height={48} className="h-10 w-auto object-contain" />
           ) : (
-            <span className="whitespace-nowrap font-display text-2xl font-bold tracking-tight">{l.name}</span>
+            <span className="whitespace-nowrap font-display text-2xl font-medium tracking-tight">{l.name}</span>
           )}
         </li>
       ))}

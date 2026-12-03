@@ -23,7 +23,7 @@ export function MapEmbed() {
           <div aria-hidden className="topo topo-cover absolute inset-0 text-sand-50 opacity-40" />
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-6 text-center text-sand-50">
             <MapPin aria-hidden strokeWidth={1.5} className="size-10 text-accent-400" />
-            <p className="font-display text-xl font-bold">{site.address.street}</p>
+            <p className="font-display text-xl font-medium">{site.address.street}</p>
             <button type="button" onClick={() => setLoad(true)} className="min-h-11 rounded-pill bg-sand-50 px-5 font-semibold text-ink-950 hover:bg-white">
               Load interactive map
             </button>

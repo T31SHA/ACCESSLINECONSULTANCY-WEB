@@ -23,7 +23,7 @@ export function Footer({ services, industryCount, socials }: Props) {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link href="/" className="text-white" aria-label={`${site.name} home`}><Logo /></Link>
-            <p className="mt-6 max-w-sm font-display text-h3 font-bold">{site.tagline}</p>
+            <p className="mt-6 max-w-sm font-display text-h3 font-medium">{site.tagline}</p>
             <p className="mt-4 max-w-sm text-[var(--fg-muted)]">{site.positioning}</p>
             <div className="mt-8 max-w-sm">
               <h2 className="eyebrow mb-3 font-sans text-[var(--fg-muted)]">Insights, monthly</h2>
@@ -64,7 +64,7 @@ export function Footer({ services, industryCount, socials }: Props) {
         </div>
 
         {/* Decorative wordmark rendered via CSS content: invisible to assistive tech */}
-        <div aria-hidden className="pointer-events-none mt-20 select-none font-display text-[clamp(4rem,16vw,15rem)] font-bold leading-[0.8] tracking-tighter text-[var(--line)] before:content-['accessline']" />
+        <div aria-hidden className="pointer-events-none mt-20 select-none font-display text-[clamp(4rem,16vw,15rem)] font-medium leading-[0.8] tracking-tighter text-[var(--line)] before:content-['accessline']" />
 
         <div className="mt-8 flex flex-col gap-4 border-t border-[var(--line)] pt-6 text-sm text-[var(--fg-muted)] md:flex-row md:justify-between">
           <p>© {year} {site.legalName}. All rights reserved.</p>
