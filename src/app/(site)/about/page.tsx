@@ -113,8 +113,8 @@ export default async function AboutPage() {
           <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <li key={v.title} data-reveal className="bg-[var(--surface)] p-6 md:p-8">
-                <span aria-hidden className="readout text-accent-400">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 text-xl">{v.title}</h3>
+                <span aria-hidden className="font-display text-4xl italic leading-none text-accent-400">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-8 text-2xl">{v.title}</h3>
                 <p className="mt-2 text-[var(--fg-muted)]">{v.body}</p>
               </li>
             ))}

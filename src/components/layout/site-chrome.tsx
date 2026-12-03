@@ -5,7 +5,6 @@ import { RevealObserver } from "@/components/ui/reveal-observer";
 import { getIndustries, getServices, getSiteSettings } from "@/lib/content";
 import { organizationSchema } from "@/lib/schema";
 import { Footer } from "./footer";
-import { FooterStage } from "./footer-stage";
 import { Header } from "./header";
 
 /** Marketing-site chrome: skip link, header, footer, analytics, org schema. */
@@ -22,7 +21,6 @@ export async function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
       {/* Own Suspense boundary so the footer hydrates separately from the page (shorter tasks, lower TBT). */}
       <Suspense>
-        <FooterStage />
         <Footer services={nav} industryCount={industries.length} socials={settings.socials} />
       </Suspense>
       <RevealObserver />
