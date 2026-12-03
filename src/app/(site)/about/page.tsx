@@ -80,7 +80,7 @@ export default async function AboutPage() {
           {facts.map(([value, label]) => (
             <div key={label} className="flex flex-col bg-[var(--surface-raised)] p-6 md:p-8">
               <dt className="readout order-2 mt-3 text-[var(--fg-muted)]">{label}</dt>
-              <dd className="order-1 font-display text-h3 font-bold text-forest-700">{value}</dd>
+              <dd className="order-1 font-display text-h3 font-medium text-forest-700">{value}</dd>
             </div>
           ))}
         </dl>
@@ -103,7 +103,7 @@ export default async function AboutPage() {
               <p className="readout flex items-center gap-3 text-accent-400">
                 <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-accent-400" />{label}
               </p>
-              <p className="mt-8 font-display text-h3 font-bold">{text}</p>
+              <p className="mt-8 font-display text-h3 font-medium">{text}</p>
             </div>
           ))}
         </div>

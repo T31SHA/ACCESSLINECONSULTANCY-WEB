@@ -54,7 +54,7 @@ export default async function IndustryPage({ params }: Props) {
               <span aria-hidden className="readout mt-1 inline-flex h-8 min-w-11 shrink-0 items-center justify-center rounded-pill bg-mint-50 px-3 text-forest-700">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="font-display text-xl font-bold leading-snug">{c}</p>
+              <p className="font-display text-xl font-medium leading-snug">{c}</p>
             </li>
           ))}
         </ol>
@@ -65,7 +65,7 @@ export default async function IndustryPage({ params }: Props) {
           <h2 id="approach-title" className="readout flex items-center gap-3 self-start text-accent-400 lg:col-span-4">
             <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-accent-400" />Our approach
           </h2>
-          <p className="font-display text-h2 font-bold lg:col-span-8" data-reveal>{ind.approach}</p>
+          <p className="font-display text-h2 font-medium lg:col-span-8" data-reveal>{ind.approach}</p>
         </div>
       </section>
       <section className="section container-site" aria-labelledby="disciplines-title">

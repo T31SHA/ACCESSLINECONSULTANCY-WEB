@@ -1,9 +1,9 @@
 import type { Preview } from "@storybook/nextjs-vite";
-import { inter, syne } from "../src/lib/fonts";
+import { fraunces, frauncesItalic, manrope, plexMono } from "../src/lib/fonts";
 import "../src/app/globals.css";
 
 // Theme tokens resolve var(--font-*) at :root, so the font classes belong on <html> (as in the app).
-if (typeof document !== "undefined") document.documentElement.classList.add(syne.variable, inter.variable);
+if (typeof document !== "undefined") document.documentElement.classList.add(fraunces.variable, frauncesItalic.variable, manrope.variable, plexMono.variable);
 
 const preview: Preview = {
   parameters: {

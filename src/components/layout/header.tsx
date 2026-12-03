@@ -137,7 +137,7 @@ export function Header({ services }: { services: NavService[] }) {
                       <div className="theme-forest col-span-4 flex flex-col justify-between rounded-md bg-[var(--surface)] p-6 text-[var(--fg)]">
                         <div>
                           <p className="eyebrow text-[var(--fg-muted)]">Not sure where to start?</p>
-                          <p className="mt-3 font-display text-xl font-bold leading-tight">Bring us the outcome. We&apos;ll design the mix.</p>
+                          <p className="mt-3 font-display text-xl font-medium leading-tight">Bring us the outcome. We&apos;ll design the mix.</p>
                           <p className="mt-3 text-sm text-[var(--fg-muted)]">One senior team integrates PR, research and behaviour change around a single objective.</p>
                         </div>
                         <Link href="/services" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">

@@ -15,7 +15,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
       <div className="md:col-span-9">
         <div aria-live="polite" aria-atomic="true">
           <figure key={i} className="page-enter" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
-            <blockquote className="font-display text-[clamp(1.75rem,1.3rem+1.9vw,3rem)] font-bold leading-[1.15] tracking-tight">
+            <blockquote className="font-display text-[clamp(1.75rem,1.3rem+1.9vw,3rem)] font-normal leading-[1.15] tracking-[-0.02em]">
               &ldquo;{t.quote}&rdquo;
             </blockquote>
             <figcaption className="mt-8 text-[var(--fg-muted)]">
