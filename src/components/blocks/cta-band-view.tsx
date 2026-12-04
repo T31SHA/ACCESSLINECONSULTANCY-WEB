@@ -12,11 +12,12 @@ export function CtaBandView({
   calUrl,
 }: CtaBandProps & { calUrl?: string }) {
   return (
-    <section className="theme-forest on-photo grain relative isolate overflow-hidden bg-[var(--surface)]">
+    <section className="container-site pb-6 md:pb-8">
+      <div className="theme-forest on-photo grain relative isolate overflow-hidden rounded-[1.75rem] bg-[var(--surface)] md:rounded-[2.25rem]">
       <Photo image={images["home-cta-nairobi-cbd-night"]} sizes="100vw" ratio="" quality={50} className="absolute inset-0 -z-10" />
       {/* Body copy + buttons sit on the right at ≥1024px → keep the 80% end there. */}
       <PhotoScrim side="right" className="-z-10" />
-      <div className="container-site section relative grid gap-10 md:grid-cols-12 md:items-end">
+      <div className="section relative grid gap-10 px-6 md:grid-cols-12 md:items-end md:px-12">
         <h2 className="text-display md:col-span-8" data-reveal>{title}</h2>
         <div className="md:col-span-4" data-reveal>
           <p className="text-[var(--fg-muted)]">{body}</p>
@@ -33,6 +34,7 @@ export function CtaBandView({
             )}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

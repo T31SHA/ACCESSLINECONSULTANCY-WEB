@@ -68,15 +68,15 @@ export function Header({ services }: { services: NavService[] }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled
-          ? "border-[var(--line)] bg-[color-mix(in_oklab,var(--surface)_82%,transparent)] shadow-[0_1px_0_rgb(15_23_20/0.04)] backdrop-blur-md backdrop-saturate-150"
-          : "border-transparent bg-[var(--surface)]",
-      )}
-    >
-      <div className="container-site flex h-[72px] items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
+      <div
+        className={cn(
+          "relative mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 rounded-full border px-3 shadow-[0_10px_32px_-18px_rgb(9_34_22/0.45)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 md:px-4",
+          scrolled
+            ? "border-[var(--line)] bg-[color-mix(in_oklab,var(--color-sand-50)_92%,white)]"
+            : "border-[rgb(15_23_20/0.08)] bg-[color-mix(in_oklab,var(--color-sand-50)_78%,transparent)]",
+        )}
+      >
         <Link href="/" aria-label={`${site.name} home`} className="text-black">
           <Logo />
         </Link>
@@ -167,7 +167,7 @@ export function Header({ services }: { services: NavService[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" className="hidden sm:inline-flex">Start a project</ButtonLink>
+          <ButtonLink href="/contact" withArrow className="hidden sm:inline-flex">Start a project</ButtonLink>
           <button
             ref={menuButtonRef}
             type="button"
@@ -187,13 +187,12 @@ export function Header({ services }: { services: NavService[] }) {
           </button>
           {menuMounted && <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} returnFocusRef={menuButtonRef} />}
         </div>
-      </div>
-      {/* Reading-progress hairline: reinforces the instrument/readout motif already used in the hero. */}
-      <div aria-hidden className="absolute inset-x-0 -bottom-px h-px bg-[var(--line)]">
-        <div
-          className="h-full bg-accent-400 motion-reduce:transition-none"
-          style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
-        />
+        <div aria-hidden className="pointer-events-none absolute inset-x-6 bottom-0 h-px overflow-hidden rounded-full bg-[var(--line)]">
+          <div
+            className="h-full bg-accent-400 motion-reduce:transition-none"
+            style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
+          />
+        </div>
       </div>
     </header>
   );

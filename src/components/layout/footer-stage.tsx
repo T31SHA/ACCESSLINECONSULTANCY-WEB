@@ -6,7 +6,7 @@ import { LazyFooterField } from "./lazy-footer-field";
 /** Interactive band that leads into the footer: particle field + one CTA. Same surface as the footer. */
 export function FooterStage() {
   return (
-    <section aria-labelledby="footer-stage-title" className="theme-dark relative isolate overflow-hidden bg-[var(--surface)] text-[var(--fg)]">
+    <section aria-labelledby="footer-stage-title" className="theme-dark relative isolate overflow-hidden rounded-t-[1.75rem] bg-[var(--surface)] text-[var(--fg)] md:rounded-t-[2.75rem]">
       {/* CSS fallback grid shows until/unless the canvas draws */}
       <div aria-hidden className="absolute inset-0 -z-10 opacity-40 [background-image:radial-gradient(rgb(207_224_214/0.35)_1px,transparent_1px)] [background-size:22px_22px]" />
       <LazyFooterField />

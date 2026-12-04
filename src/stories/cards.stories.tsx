@@ -12,7 +12,7 @@ export default meta;
 export const ServiceCards: StoryObj = {
   render: () => (
     <div className="container-site py-12">
-      <div className="grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {fx.services.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
       </div>
     </div>

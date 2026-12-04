@@ -12,8 +12,8 @@
   --color-forest-500: #0d683b; /* accessible emerald accent, 6.4:1 on sand-50 */
   --color-mint-200: #cfe0d6;   /* sage mist: muted copy on dark, 12:1 on forest-900 */
   --color-mint-50: #eef3ef;    /* mineral sage tint for secondary sections */
-  --color-sand-50: #f8f7f3;    /* warm editorial alabaster (default surface) */
-  --color-sand-200: #e9e6dd;   /* warm stone (muted surface) */
+  --color-sand-50: #f3efe6;    /* warm paper canvas (default surface) */
+  --color-sand-200: #e4ddd0;   /* warm stone (muted surface) */
   --color-accent-400: #efa04b; /* burnished amber: primary CTAs + focus ring */
   --color-slate-600: #43504a;  /* mineral slate, 7.9:1 on sand-50 */
   --color-white: #ffffff;
@@ -26,10 +26,10 @@
   /* Type scale (fluid, 375 → 1536 viewport) */
   --text-display: clamp(3.5rem, 2.37rem + 4.82vw, 7rem);
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--letter-spacing: -0.04em;
   --text-h1: clamp(2.75rem, 1.97rem + 3.31vw, 5rem);
   --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.025em;
+  --text-h1--letter-spacing: -0.035em;
   --text-h2: clamp(2rem, 1.48rem + 2.2vw, 3.5rem);
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.02em;
@@ -43,9 +43,9 @@
   --text-overline--letter-spacing: 0.12em;
 
   /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
 
   /* Breakpoints */
@@ -60,7 +60,7 @@
   --container-site: 1320px;
 
   /* Elevation: the one hover shadow */
-  --shadow-hover: 0 1px 2px rgb(15 23 20 / 0.05), 0 12px 32px -8px rgb(9 34 22 / 0.24);
+  --shadow-hover: 0 1px 2px rgb(15 23 20 / 0.04), 0 20px 44px -18px rgb(9 34 22 / 0.28);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

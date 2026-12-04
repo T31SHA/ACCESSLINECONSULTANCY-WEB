@@ -44,7 +44,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ─── Hero: editorial 12-col split on deep forest ─── */}
-      <section className="theme-forest hero-grid grain relative isolate overflow-hidden bg-[var(--surface)] text-[var(--fg)]" aria-labelledby="hero-title">
+      <section className="theme-forest grain relative isolate overflow-hidden bg-[var(--surface)] text-[var(--fg)]" aria-labelledby="hero-title">
         <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.04]" />
         <div aria-hidden className="pointer-events-none absolute -left-40 -top-48 -z-10 size-[560px] rounded-full bg-accent-400/25 blur-[130px]" />
         <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-20%] -z-10 size-[460px] rounded-full bg-forest-500/40 blur-[110px]" />
@@ -88,9 +88,9 @@ export default async function HomePage() {
             </div>
 
             {/* Editorial dispatch card */}
-            <aside aria-label="From our Nairobi office" className="rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] p-4 shadow-hover lg:col-span-4">
+            <aside aria-label="From our Nairobi office" className="rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface-raised)] p-3 shadow-hover lg:col-span-4">
               <div className="relative">
-                <Photo image={images["hero-nairobi-skyline"]} hero ratio="aspect-[16/10]" className="rounded-md"
+                <Photo image={images["hero-nairobi-skyline"]} hero ratio="aspect-[16/10]" className="rounded-[1.15rem]"
                   sizes="(min-width: 1320px) 400px, (min-width: 1024px) 30vw, calc(100vw - 72px)" />
                 <p className="readout absolute bottom-3 left-3 rounded-sm bg-forest-900/90 px-2.5 py-1.5 text-sand-50">Nairobi CBD · 1.29°S 36.82°E</p>
               </div>
@@ -107,9 +107,9 @@ export default async function HomePage() {
           </div>
 
           {/* Credibility pillars (independent of sample content) */}
-          <ul className="grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] md:grid-cols-3">
+          <ul className="grid gap-3 md:grid-cols-3">
             {pillars.map((p, i) => (
-              <li key={p.title} className="bg-[var(--surface)] p-5 md:p-6">
+              <li key={p.title} className="rounded-[1.35rem] border border-[var(--line)] bg-[color-mix(in_oklab,var(--surface-raised)_88%,transparent)] p-5 md:p-6">
                 <p className="readout text-accent-400">{`0${i + 1}`}</p>
                 <p className="mt-3 font-display text-lg font-bold leading-tight">{p.title}</p>
                 <p className="mt-1.5 text-[0.9375rem] text-[var(--fg-muted)]">{p.body}</p>
@@ -143,7 +143,7 @@ export default async function HomePage() {
           title={<span id="services-title">{services.length} disciplines. One clear narrative.</span>}
           action={<ButtonLink href="/services" variant="arrow">All services</ButtonLink>}
         />
-        <div className="grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
           {services.map((s, i) => (
             <ServiceCard
               key={s.slug}
@@ -177,9 +177,9 @@ export default async function HomePage() {
       <section className={cn("section", !caseStudies.length && "theme-dark bg-[var(--surface)] text-[var(--fg)]")} aria-labelledby="approach-title">
         <div className="container-site">
           <SectionHeading overline="How we work" title={<span id="approach-title">Four steps from noise to narrative.</span>} />
-          <ol className="grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {approach.map((a) => (
-              <li key={a.n} data-reveal className="flex flex-col bg-[var(--surface-raised)] p-8">
+              <li key={a.n} data-reveal className="flex flex-col rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface-raised)] p-8">
                 <Readout code={`STEP_${a.n}`} className={caseStudies.length ? "[&>span:first-child]:text-forest-500" : "[&>span:first-child]:text-accent-400"} />
                 <h3 className="mt-10 text-h3">{a.title}</h3>
                 <p className="mt-3 text-[var(--fg-muted)]">{a.body}</p>
@@ -227,10 +227,11 @@ export default async function HomePage() {
       )}
 
       {/* ─── CTA + short form ─── */}
-      <section className="theme-forest on-photo grain relative isolate overflow-hidden bg-[var(--surface)]" aria-labelledby="cta-title">
+      <section className="container-site pb-6 md:pb-10" aria-labelledby="cta-title">
+        <div className="theme-forest on-photo grain relative isolate overflow-hidden rounded-[1.75rem] bg-[var(--surface)] md:rounded-[2.25rem]">
         <Photo image={images["home-cta-nairobi-cbd-night"]} sizes="100vw" ratio="" quality={50} className="absolute inset-0 -z-10" />
         <PhotoScrim className="-z-10" />
-        <div className="container-site section relative grid gap-12 lg:grid-cols-12">
+        <div className="section relative grid gap-12 px-6 md:px-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="cta-title" className="text-display">Let&apos;s talk.</h2>
             <p className="mt-6 max-w-[40ch] text-lg text-[var(--fg-muted)]">A senior reply, not an account-exec relay.</p>
@@ -242,6 +243,7 @@ export default async function HomePage() {
           <div className="rounded-lg bg-sand-50 p-6 text-ink-950 [--fg:var(--color-ink-950)] [--fg-muted:var(--color-slate-600)] [--line:rgb(15_23_20/0.12)] [--surface-raised:#fff] md:p-10 lg:col-span-7">
             <LazyShortLeadForm />
           </div>
+        </div>
         </div>
       </section>
       </Suspense>

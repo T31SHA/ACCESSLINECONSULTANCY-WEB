@@ -23,7 +23,7 @@ export default async function ServicesPage() {
       />
       <section className="container-site pb-[var(--section-y)]" aria-labelledby="all-services">
         <h2 id="all-services" className="sr-only">All services</h2>
-        <div className="grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
         </div>
       </section>
