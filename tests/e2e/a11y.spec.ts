@@ -36,7 +36,7 @@ test("company name and contacts are consistent", async ({ page }) => {
   await page.goto("/contact");
   const text = await page.locator("body").innerText();
   expect(text).toContain(process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@accesslineconsultancy.com");
-  expect(text).toContain("+254 729 963 218");
+  expect(text).toContain("+254 727 684 443");
   expect(text).toContain("10th Floor, Ecobank Towers");
   expect(text).toContain("Accessline Consultancy Limited");
   expect(text).not.toMatch(/Accessline Consultancy Ltd|ACESSLINE|Accessine|@gmail\.com/);

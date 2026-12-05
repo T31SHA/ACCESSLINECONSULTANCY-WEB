@@ -3,8 +3,8 @@ import { published } from "./types";
 /** Default origin until the new domain is live; override with NEXT_PUBLIC_SITE_URL (no trailing slash). */
 const DEFAULT_SITE_URL = "https://slategrey-deer-824136.hostingersite.com";
 /** Kenyan number in E.164 digits: the ONE place the phone number is stored. */
-const PHONE_E164 = "254729963218";
-const phoneDisplay = `+${PHONE_E164.slice(0, 3)} ${PHONE_E164.slice(3, 6)} ${PHONE_E164.slice(6, 9)} ${PHONE_E164.slice(9)}`; // +254 729 963 218
+const PHONE_E164 = "254727684443";
+const phoneDisplay = `+${PHONE_E164.slice(0, 3)} ${PHONE_E164.slice(3, 6)} ${PHONE_E164.slice(6, 9)} ${PHONE_E164.slice(9)}`; // +254 727 684 443
 
 /**
  * site_settings: single source of truth for company name and contact details.
