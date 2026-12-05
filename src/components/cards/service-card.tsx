@@ -7,7 +7,7 @@ import { serviceImages } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**
- * Discipline card for `gap-px bg-[var(--line)]` grids (the grid draws the hairlines, so the card has no border).
+ * Discipline card. Each card is its own rounded panel so bento grids can breathe.
  * `mobileThumb={false}` (home): no thumbnail below 768px, so nothing extra loads before the hero LCP.
  * `className`: lets a parent grid feature one card (e.g. a bento `lg:col-span-2 lg:row-span-2`).
  */
@@ -19,7 +19,7 @@ export function ServiceCard({ service, index, mobileThumb = true, className }: {
       href={`/services/${service.slug}`}
       data-reveal
       className={cn(
-        "group sheen relative flex flex-row bg-[var(--surface-raised)] transition-colors duration-300 hover:bg-forest-900 hover:text-sand-50 sm:flex-col",
+        "group sheen relative flex flex-row overflow-hidden rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface-raised)] transition-[background-color,color,border-color,box-shadow] duration-300 hover:border-forest-900 hover:bg-forest-900 hover:text-sand-50 hover:shadow-hover sm:flex-col",
         className,
       )}
     >

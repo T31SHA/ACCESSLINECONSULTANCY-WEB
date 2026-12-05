@@ -12,8 +12,8 @@
   --color-forest-500: #0d683b; /* accessible emerald accent, 6.4:1 on sand-50 */
   --color-mint-200: #cfe0d6;   /* sage mist: muted copy on dark, 12:1 on forest-900 */
   --color-mint-50: #eef3ef;    /* mineral sage tint for secondary sections */
-  --color-sand-50: #f8f7f3;    /* warm editorial alabaster (default surface) */
-  --color-sand-200: #e9e6dd;   /* warm stone (muted surface) */
+  --color-sand-50: #f3efe6;    /* warm paper canvas (default surface) */
+  --color-sand-200: #e4ddd0;   /* warm stone (muted surface) */
   --color-accent-400: #efa04b; /* burnished amber: primary CTAs + focus ring */
   --color-slate-600: #43504a;  /* mineral slate, 7.9:1 on sand-50 */
   --color-white: #ffffff;
@@ -23,8 +23,8 @@
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Type scale (fluid, 375 → 1536 viewport) */
-  /* Fraunces is a high-contrast serif: slightly larger sizes than a grotesk, tighter tracking only at display sizes. */
+  /* Type scale (fluid, 375 → 1536 viewport).
+     Fraunces is a high-contrast serif: slightly larger sizes than a grotesk, tighter tracking only at display sizes. */
   --text-display: clamp(3.75rem, 2.5rem + 5.2vw, 7.5rem);
   --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.035em;
@@ -61,7 +61,7 @@
   --container-site: 1320px;
 
   /* Elevation: the one hover shadow */
-  --shadow-hover: 0 1px 2px rgb(15 23 20 / 0.05), 0 12px 32px -8px rgb(9 34 22 / 0.24);
+  --shadow-hover: 0 1px 2px rgb(15 23 20 / 0.04), 0 20px 44px -18px rgb(9 34 22 / 0.28);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

@@ -26,13 +26,24 @@ const Arrow = () => (
   <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
 );
 
+/** Circular arrow badge: the pill-and-disc CTA used across current agency sites. */
+const ArrowBadge = ({ large }: { large?: boolean }) => (
+  <span aria-hidden className={cn("inline-flex shrink-0 items-center justify-center rounded-full bg-forest-900 text-sand-50 transition-transform duration-200 group-hover:translate-x-0.5", large ? "size-9" : "size-8")}>
+    <ArrowRight className={large ? "size-4" : "size-3.5"} strokeWidth={2} />
+  </span>
+);
+
 type CommonProps = { variant?: ButtonVariant; size?: Size; children: ReactNode; withArrow?: boolean };
 
+const badgePad = (variant: ButtonVariant, size: Size, withArrow?: boolean) =>
+  withArrow && variant === "primary" ? (size === "lg" ? "gap-3 py-2 pl-6 pr-2" : "gap-2.5 py-1.5 pl-5 pr-1.5") : undefined;
+
 export function Button({ variant = "primary", size = "md", className, children, withArrow, ...props }: CommonProps & ComponentProps<"button">) {
+  const badge = withArrow && variant === "primary";
   return (
-    <button className={buttonClasses(variant, size, className)} {...props}>
+    <button className={buttonClasses(variant, size, cn(badgePad(variant, size, withArrow), className))} {...props}>
       {children}
-      {(withArrow || variant === "arrow") && <Arrow />}
+      {badge ? <ArrowBadge large={size === "lg"} /> : (withArrow || variant === "arrow") && <Arrow />}
     </button>
   );
 }
@@ -42,10 +53,11 @@ const isContact = (href: ComponentProps<typeof Link>["href"]) =>
   (typeof href === "string" ? href : href.pathname ?? "").startsWith("/contact");
 
 export function ButtonLink({ variant = "primary", size = "md", className, children, withArrow, prefetch, ...props }: CommonProps & ComponentProps<typeof Link>) {
+  const badge = withArrow && variant === "primary";
   return (
-    <Link className={buttonClasses(variant, size, className)} prefetch={prefetch ?? (isContact(props.href) ? false : undefined)} {...props}>
+    <Link className={buttonClasses(variant, size, cn(badgePad(variant, size, withArrow), className))} prefetch={prefetch ?? (isContact(props.href) ? false : undefined)} {...props}>
       {children}
-      {(withArrow || variant === "arrow") && <Arrow />}
+      {badge ? <ArrowBadge large={size === "lg"} /> : (withArrow || variant === "arrow") && <Arrow />}
     </Link>
   );
 }

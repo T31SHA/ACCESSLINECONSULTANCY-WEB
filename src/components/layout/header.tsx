@@ -169,7 +169,7 @@ export function Header({ services }: { services: NavService[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" className="hidden sm:inline-flex">Start a project</ButtonLink>
+          <ButtonLink href="/contact" withArrow className="hidden sm:inline-flex">Start a project</ButtonLink>
           <button
             ref={menuButtonRef}
             type="button"
