@@ -43,7 +43,7 @@ export function MobileMenu({ open, onOpenChange, returnFocusRef }: {
                     href={item.href}
                     onClick={() => onOpenChange(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="flex min-h-11 items-center justify-between gap-4 border-b border-[var(--line)] py-3 font-display text-[2.25rem] font-bold leading-tight transition-colors hover:text-mint-200 aria-[current=page]:text-accent-400"
+                    className="flex min-h-11 items-center justify-between gap-4 border-b border-[var(--line)] py-3 font-display text-[2.25rem] font-medium leading-tight transition-colors hover:text-mint-200 aria-[current=page]:text-accent-400"
                   >
                     {item.label}
                     <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-6 shrink-0 opacity-60" />

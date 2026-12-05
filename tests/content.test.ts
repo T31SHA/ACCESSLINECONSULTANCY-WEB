@@ -13,8 +13,8 @@ describe("sample gating", () => {
     const c = await import("@/content");
     for (const list of [c.caseStudies, c.testimonials, c.clientLogos, c.team, c.posts, c.jobs, c.stats]) expect(list).toHaveLength(0);
     expect(c.sampleFacts).toBeUndefined();
-    expect(c.services).toHaveLength(8);
-    expect(c.industries).toHaveLength(9);
+    expect(c.services).toHaveLength(10);
+    expect(c.industries).toHaveLength(11);
   });
 });
 

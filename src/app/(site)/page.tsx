@@ -14,7 +14,6 @@ import { LazyShortLeadForm } from "@/components/forms/lazy-short-lead-form";
 import { ButtonLink } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Photo, PhotoScrim } from "@/components/ui/photo";
-import { Readout } from "@/components/ui/readout";
 import { Overline, SectionHeading } from "@/components/ui/section-heading";
 import { approach, site } from "@/content/site";
 import { getCaseStudies, getClientLogos, getIndustries, getPosts, getServices, getSiteSettings, getTestimonials } from "@/lib/content";
@@ -48,16 +47,11 @@ export default async function HomePage() {
         <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.04]" />
         <div aria-hidden className="pointer-events-none absolute -left-40 -top-48 -z-10 size-[560px] rounded-full bg-accent-400/25 blur-[130px]" />
         <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-20%] -z-10 size-[460px] rounded-full bg-forest-500/40 blur-[110px]" />
-        <div className="container-site relative flex flex-col gap-12 pb-10 pt-10 md:gap-16 md:pt-16">
-          {/* Telemetry bar */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-            {/* Single line at every width (a re-wrap on font swap would shift the hero). */}
-            <Readout
-              code="ACL · NAIROBI"
-              meta={<><span className="sm:hidden">Ecobank Towers</span><span className="hidden sm:inline">{site.address.street}</span></>}
-              className="flex-1 whitespace-nowrap sm:max-w-2xl"
-            />
-            <p className="readout inline-flex items-center gap-2 self-start rounded-pill border border-[var(--line)] px-3 py-1.5 text-[var(--fg-muted)] sm:ml-auto sm:self-auto">
+        <div className="container-site relative flex flex-col gap-12 pb-10 pt-[124px] md:gap-16 md:pt-[148px]">
+          {/* Meta row: positioning + scope, single line from sm up (a re-wrap on font swap would shift the hero). */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+            <Overline className="whitespace-nowrap">{site.positioning}</Overline>
+            <p className="readout inline-flex items-center gap-2 self-start whitespace-nowrap rounded-pill border border-[var(--line)] px-3 py-1.5 text-[var(--fg-muted)] sm:self-auto">
               <span aria-hidden className="size-1.5 rounded-pill bg-accent-400" />
               {services.length} disciplines · {industries.length} sectors
             </p>
@@ -65,13 +59,12 @@ export default async function HomePage() {
 
           <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="lg:col-span-8">
-              <Overline className="mb-8">{site.positioning}</Overline>
-              {/* One line per phrase at every width (widest line ≈ 9.1em in Syne), so the font swap can't
+              {/* One line per phrase at every width (widest line ≈ 7.9em in Fraunces), so the font swap can't
                   change the line count and shift the content below (CLS). */}
-              <h1 id="hero-title" className="text-h1 whitespace-nowrap [font-size:min(var(--text-h1),calc((100vw-48px)/9.4))]">
+              <h1 id="hero-title" className="text-display whitespace-nowrap [font-size:min(var(--text-display),calc((100vw-48px)/8.2))] lg:[font-size:min(var(--text-display),calc((min(100vw,1320px)-48px)*0.66/6.6))]">
                 {heroLines.map((line, i) => (
                   <span key={line} className="split-line" style={{ ["--line-i" as string]: i }}>
-                    <span className={i === 0 ? "text-accent-400" : "text-sand-50"}>{line}</span>
+                    {i === 0 ? <em className="text-accent-400">{line}</em> : <span className="text-sand-50">{line}</span>}
                   </span>
                 ))}
               </h1>
@@ -92,11 +85,11 @@ export default async function HomePage() {
               <div className="relative">
                 <Photo image={images["hero-nairobi-skyline"]} hero ratio="aspect-[16/10]" className="rounded-[1.15rem]"
                   sizes="(min-width: 1320px) 400px, (min-width: 1024px) 30vw, calc(100vw - 72px)" />
-                <p className="readout absolute bottom-3 left-3 rounded-sm bg-forest-900/90 px-2.5 py-1.5 text-sand-50">Nairobi CBD · 1.29°S 36.82°E</p>
+                <p className="readout absolute bottom-3 left-3 rounded-pill bg-forest-900/85 px-3 py-1.5 text-sand-50 backdrop-blur-sm">Nairobi CBD</p>
               </div>
               <div className="px-2 pb-1 pt-5">
-                <Readout code="DISPATCH_01" meta="Ecobank Towers" />
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-[var(--fg-muted)]">
+                <Overline>From our Nairobi office</Overline>
+                <p className="mt-4 font-display text-xl leading-snug text-[var(--fg)]">
                   Counsel for boardrooms, ministries and NGOs, delivered by senior people from our Nairobi headquarters.
                 </p>
                 <Link href="/about" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">
@@ -110,8 +103,8 @@ export default async function HomePage() {
           <ul className="grid gap-3 md:grid-cols-3">
             {pillars.map((p, i) => (
               <li key={p.title} className="rounded-[1.35rem] border border-[var(--line)] bg-[color-mix(in_oklab,var(--surface-raised)_88%,transparent)] p-5 md:p-6">
-                <p className="readout text-accent-400">{`0${i + 1}`}</p>
-                <p className="mt-3 font-display text-lg font-bold leading-tight">{p.title}</p>
+                <p className="font-display text-2xl italic leading-none text-accent-400">{`0${i + 1}`}</p>
+                <p className="mt-3 text-base font-bold leading-tight">{p.title}</p>
                 <p className="mt-1.5 text-[0.9375rem] text-[var(--fg-muted)]">{p.body}</p>
               </li>
             ))}
@@ -153,6 +146,28 @@ export default async function HomePage() {
               className={i === 0 ? "lg:col-span-2 lg:row-span-2" : undefined}
             />
           ))}
+          {/* Close the bento: at lg the featured card fills 4 cells, so 4 + (n - 1) cells are used; a CTA tile
+              takes whatever is left of the last row (and the full row at sm, where n is even). */}
+          {(() => {
+            const rem = (services.length + 3) % 4;
+            if (!rem) return null;
+            const span = ({ 1: "lg:col-span-3", 2: "lg:col-span-2", 3: "lg:col-span-1" } as const)[rem as 1 | 2 | 3];
+            return (
+              <div className={cn("theme-forest grain relative isolate flex flex-col justify-end gap-8 overflow-hidden rounded-[1.35rem] bg-[var(--surface)] p-6 text-[var(--fg)] sm:col-span-2 md:p-8 lg:p-10", span, services.length % 2 && "sm:col-span-1")}>
+                <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.06]" />
+                <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-accent-400/20 blur-[90px]" />
+                <div>
+                  <Overline className="mb-5">One senior team</Overline>
+                  <p className="max-w-[22ch] font-display text-[clamp(1.75rem,1.2rem+1.4vw,2.75rem)] leading-[1.08] tracking-[-0.02em]">Not sure which discipline? <em className="text-accent-400">Bring us the outcome.</em></p>
+                  <p className="mt-4 max-w-[46ch] text-[var(--fg-muted)]">We integrate PR, research and behaviour change around a single objective, then staff it with the people who will actually do the work.</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <ButtonLink href="/contact" withArrow>Start a project</ButtonLink>
+                  <ButtonLink href="/services" variant="arrow" className="text-sand-50">Compare services</ButtonLink>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -180,7 +195,10 @@ export default async function HomePage() {
           <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {approach.map((a) => (
               <li key={a.n} data-reveal className="flex flex-col rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface-raised)] p-8">
-                <Readout code={`STEP_${a.n}`} className={caseStudies.length ? "[&>span:first-child]:text-forest-500" : "[&>span:first-child]:text-accent-400"} />
+                <p className="flex items-center gap-3">
+                  <span className={cn("font-display text-4xl italic leading-none", caseStudies.length ? "text-forest-500" : "text-accent-400")}>{a.n}</span>
+                  <span aria-hidden className="readout-line text-[var(--fg-muted)]" />
+                </p>
                 <h3 className="mt-10 text-h3">{a.title}</h3>
                 <p className="mt-3 text-[var(--fg-muted)]">{a.body}</p>
               </li>

@@ -80,7 +80,7 @@ export default async function AboutPage() {
           {facts.map(([value, label]) => (
             <div key={label} className="flex flex-col bg-[var(--surface-raised)] p-6 md:p-8">
               <dt className="readout order-2 mt-3 text-[var(--fg-muted)]">{label}</dt>
-              <dd className="order-1 font-display text-h3 font-bold text-forest-700">{value}</dd>
+              <dd className="order-1 font-display text-h3 font-medium text-forest-700">{value}</dd>
             </div>
           ))}
         </dl>
@@ -103,7 +103,7 @@ export default async function AboutPage() {
               <p className="readout flex items-center gap-3 text-accent-400">
                 <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-accent-400" />{label}
               </p>
-              <p className="mt-8 font-display text-h3 font-bold">{text}</p>
+              <p className="mt-8 font-display text-h3 font-medium">{text}</p>
             </div>
           ))}
         </div>
@@ -113,8 +113,8 @@ export default async function AboutPage() {
           <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <li key={v.title} data-reveal className="bg-[var(--surface)] p-6 md:p-8">
-                <span aria-hidden className="readout text-accent-400">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 text-xl">{v.title}</h3>
+                <span aria-hidden className="font-display text-4xl italic leading-none text-accent-400">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-8 text-2xl">{v.title}</h3>
                 <p className="mt-2 text-[var(--fg-muted)]">{v.body}</p>
               </li>
             ))}

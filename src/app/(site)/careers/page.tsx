@@ -63,7 +63,7 @@ export default async function CareersPage() {
             {jobs.map((j) => (
               <li key={j.slug}>
                 <Link href={`/careers/${j.slug}`} className="group grid gap-2 border-b border-[var(--line)] py-8 md:grid-cols-12 md:items-center">
-                  <span className="font-display text-h3 font-bold group-hover:underline group-hover:underline-offset-4 md:col-span-6">{j.title}</span>
+                  <span className="font-display text-h3 font-medium group-hover:underline group-hover:underline-offset-4 md:col-span-6">{j.title}</span>
                   <span className="text-[var(--fg-muted)] md:col-span-2">{j.department}</span>
                   <span className="text-[var(--fg-muted)] md:col-span-3">{j.location} · {j.type}</span>
                   <ArrowRight aria-hidden strokeWidth={1.5} className="hidden size-6 justify-self-end transition-transform group-hover:translate-x-1 md:col-span-1 md:block" />

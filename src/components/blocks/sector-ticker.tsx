@@ -4,7 +4,7 @@ export function SectorTicker({ items }: { items: { title: string }[] }) {
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((it, i) => (
-        <li key={`${it.title}-${i}`} className="flex items-center gap-8 whitespace-nowrap px-8 font-display text-2xl font-bold uppercase tracking-tight sm:text-4xl">
+        <li key={`${it.title}-${i}`} className="flex items-center gap-8 whitespace-nowrap px-8 font-display text-2xl font-medium uppercase tracking-tight sm:text-4xl">
           {it.title}
           <span aria-hidden className="size-2 rounded-full bg-forest-900/50" />
         </li>

@@ -51,14 +51,14 @@ export default async function ServicePage({ params }: Props) {
           <p className="readout flex items-center gap-3 text-[var(--fg-muted)]">
             <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-[var(--fg-muted)]" />The problem
           </p>
-          <p className="mt-6 font-display text-h3 font-bold">{s.problem}</p>
+          <p className="mt-6 font-display text-h3 font-medium">{s.problem}</p>
         </div>
         <div className="theme-forest relative overflow-hidden rounded-lg bg-[var(--surface)] p-8 text-[var(--fg)] md:p-12" data-reveal>
           <div aria-hidden className="topo pointer-events-none absolute inset-0 text-sand-50 opacity-[0.05]" />
           <p className="readout relative flex items-center gap-3 text-accent-400">
             <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-accent-400" />The outcome
           </p>
-          <p className="relative mt-6 font-display text-h3 font-bold">{s.outcome}</p>
+          <p className="relative mt-6 font-display text-h3 font-medium">{s.outcome}</p>
         </div>
       </section>
 
@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: Props) {
         <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-7">
           {s.deliverables.map((d, i) => (
             <li key={d} data-reveal className="flex items-start gap-4 border-t border-[var(--line)] py-5">
-              <span aria-hidden className="readout mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-sm bg-mint-50 text-forest-700">
+              <span aria-hidden className="w-8 shrink-0 font-display text-xl italic leading-none text-forest-500">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="flex-1">{d}</span>
@@ -89,12 +89,12 @@ export default async function ServicePage({ params }: Props) {
             {s.process.map((p, i) => (
               <li key={p.title} data-reveal className="flex flex-col rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] p-6 md:p-8">
                 <div className="flex items-center gap-3">
-                  <span className="readout inline-flex h-8 min-w-11 items-center justify-center rounded-pill bg-forest-900 px-3 text-sand-50">
+                  <span className="font-display text-4xl italic leading-none text-forest-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span aria-hidden className="readout-line text-[var(--fg-muted)]" />
                 </div>
-                <h3 className="mt-8 text-xl">{p.title}</h3>
+                <h3 className="mt-8 text-2xl">{p.title}</h3>
                 <p className="mt-2 text-[var(--fg-muted)]">{p.body}</p>
               </li>
             ))}

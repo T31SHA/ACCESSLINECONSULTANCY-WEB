@@ -19,23 +19,24 @@
   --color-white: #ffffff;
 
   /* Fonts (CSS vars injected by next/font) */
-  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Type scale (fluid, 375 → 1536 viewport) */
-  --text-display: clamp(3.5rem, 2.37rem + 4.82vw, 7rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.04em;
-  --text-h1: clamp(2.75rem, 1.97rem + 3.31vw, 5rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.035em;
-  --text-h2: clamp(2rem, 1.48rem + 2.2vw, 3.5rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.02em;
+  /* Type scale (fluid, 375 → 1536 viewport).
+     Fraunces is a high-contrast serif: slightly larger sizes than a grotesk, tighter tracking only at display sizes. */
+  --text-display: clamp(3.75rem, 2.5rem + 5.2vw, 7.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.875rem, 2rem + 3.6vw, 5.375rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2.125rem, 1.55rem + 2.4vw, 3.75rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.022em;
   --text-h3: clamp(1.5rem, 1.34rem + 0.69vw, 2rem);
-  --text-h3--line-height: 1.1;
-  --text-h3--letter-spacing: -0.01em;
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.012em;
   --text-body: clamp(1rem, 0.96rem + 0.17vw, 1.125rem);
   --text-body--line-height: 1.6;
   --text-overline: 0.75rem;
@@ -43,7 +44,7 @@
   --text-overline--letter-spacing: 0.12em;
 
   /* Radius */
-  --radius-sm: 6px;
+  --radius-sm: 4px;
   --radius-md: 16px;
   --radius-lg: 28px;
   --radius-pill: 999px;
@@ -121,7 +122,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 104px;
   }
   body {
     background: var(--surface);
@@ -133,9 +134,16 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
+  /* Small serif headings (cards, lists) read better a touch heavier. */
+  h3, h4 { font-weight: 560; }
+  /* Italic serif accent inside headlines: <em> in any heading. */
+  :is(h1, h2, h3, blockquote) em { font-style: italic; font-weight: 400; }
+  /* Any italic set in the display face uses the separately loaded italic file. */
+  :is(h1, h2, h3, h4, blockquote) em, .font-display.italic { font-family: var(--font-fraunces-italic), var(--font-display); }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-mint-200); color: var(--color-ink-950); }
 
@@ -160,8 +168,8 @@
     letter-spacing: var(--text-overline--letter-spacing);
     line-height: 1.2;
     text-transform: uppercase;
-    font-family: var(--font-mono);
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: 700;
   }
   .hairline { border-color: var(--line); }
   .prose-site { max-width: var(--container-measure); }
@@ -204,6 +212,130 @@
   }
 }
 
+/* ── Liquid buttons ─────────────────────────────────────────────────
+   Adapted from the liquid-buttons reference (three.js glass pills) to pure CSS, so it adds no JavaScript:
+   · hover: the pill lifts and a new colour rises from its base (the "dome")
+   · press: it squashes like a slam, and a ring ripples out
+   · glass: a top gloss over the fill
+   Only transform, opacity, outline and colour animate, which keeps it off the main thread. */
+@layer components {
+  .liquid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transform-origin: 50% 100%;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: var(--liquid-shadow-rest);
+    transition:
+      transform 480ms var(--ease-out-expo),
+      box-shadow 480ms var(--ease-out-expo),
+      color 360ms ease,
+      background-color 360ms ease,
+      border-color 360ms ease;
+  }
+  /* The colour dome: starts as a point on the base edge and grows past every corner of the pill. */
+  .liquid::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: 50%;
+    top: 100%;
+    width: 260%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--liquid-fill);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 700ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  /* Glass gloss, drawn above the dome and below the label. */
+  .liquid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(255 255 255 / var(--liquid-gloss)) 0%, rgb(255 255 255 / 0) 52%);
+    pointer-events: none;
+  }
+  .liquid:hover,
+  .liquid:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--liquid-shadow-lift);
+  }
+  .liquid:hover::before,
+  .liquid:focus-visible::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  /* Press: squash from the base, then ripple. Declared after :hover so it wins while both apply. */
+  .liquid:active {
+    transform: translateY(1px) scale(1.035, 0.9);
+    transition-duration: 110ms;
+    animation: liquid-ripple 560ms var(--ease-out-expo);
+  }
+
+  .liquid-primary {
+    --liquid-fill: var(--color-forest-700);
+    --liquid-ink-on-fill: var(--color-sand-50);
+    --liquid-ring: rgb(239 160 75 / 0.6);
+    --liquid-gloss: 0.38;
+    --liquid-shadow-rest:
+      inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(15 23 20 / 0.14), 0 8px 20px -12px rgb(224 130 40 / 0.75);
+    --liquid-shadow-lift:
+      inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(15 23 20 / 0.14), 0 18px 30px -14px rgb(224 130 40 / 0.7);
+    background-color: var(--color-accent-400);
+    color: var(--color-ink-950);
+  }
+  /* On dark sections the dome is cream with ink text, so it stays readable and still changes colour. */
+  .theme-forest .liquid-primary,
+  .theme-dark .liquid-primary {
+    --liquid-fill: var(--color-sand-50);
+    --liquid-ink-on-fill: var(--color-ink-950);
+  }
+  .liquid-primary:hover,
+  .liquid-primary:focus-visible,
+  .liquid-primary:active {
+    color: var(--liquid-ink-on-fill);
+  }
+
+  .liquid-outline {
+    --liquid-fill: var(--fg);
+    --liquid-ring: color-mix(in oklab, var(--fg) 40%, transparent);
+    --liquid-gloss: 0.14;
+    --liquid-shadow-rest: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 0 0 0 transparent;
+    --liquid-shadow-lift:
+      inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -2px 0 rgb(0 0 0 / 0.1), 0 18px 30px -16px rgb(0 0 0 / 0.5);
+    background-color: transparent;
+    color: var(--fg);
+  }
+  .liquid-outline:hover,
+  .liquid-outline:focus-visible,
+  .liquid-outline:active {
+    color: var(--surface);
+  }
+}
+
+@keyframes liquid-ripple {
+  from { outline: 2px solid var(--liquid-ring); outline-offset: 0px; }
+  to { outline: 2px solid transparent; outline-offset: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid,
+  .liquid::before,
+  .liquid::after {
+    transition-duration: 0.01ms !important;
+  }
+  .liquid:hover,
+  .liquid:focus-visible,
+  .liquid:active {
+    transform: none;
+  }
+  .liquid:active {
+    animation: none;
+  }
+}
+
 /* Scroll reveal (progressively enhanced: only hidden once JS marks <html>) */
 .js [data-reveal] {
   opacity: 0;
@@ -239,7 +371,8 @@
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
 
 /* ── Instrument readouts ── */
-.readout { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; font-weight: 500; }
+/* Small-caps label in the UI sans (was mono): calmer and more editorial; mono is kept for figures only. */
+.readout { font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.3; font-weight: 700; }
 .readout-line { flex: 1 1 auto; min-width: 1.5rem; height: 1px; background: currentColor; opacity: 0.35; transform-origin: left; }
 .js .readout-line { animation: line-draw 900ms var(--ease-out-expo) both; }
 @keyframes line-draw { from { transform: scaleX(0); } to { transform: none; } }

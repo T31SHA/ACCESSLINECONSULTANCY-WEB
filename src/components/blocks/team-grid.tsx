@@ -15,7 +15,7 @@ function Portrait({ m, sizes }: { m: TeamMember; sizes: string }) {
       {m.photo ? (
         <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes={sizes} className="object-cover" />
       ) : (
-        <span aria-hidden className="absolute inset-0 grid place-items-center font-display text-6xl font-bold text-mint-200/60">{initials(m.name)}</span>
+        <span aria-hidden className="absolute inset-0 grid place-items-center font-display text-6xl font-medium text-mint-200/60">{initials(m.name)}</span>
       )}
     </div>
   );
@@ -33,7 +33,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
               <div className="overflow-hidden rounded-lg transition-shadow group-hover:shadow-hover">
                 <Portrait m={m} sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
-              <p className="mt-5 font-display text-xl font-bold group-hover:underline group-hover:underline-offset-4">{m.name}</p>
+              <p className="mt-5 font-display text-xl font-medium group-hover:underline group-hover:underline-offset-4">{m.name}</p>
               <p className="mt-1 text-sm text-[var(--fg-muted)]">{m.role}</p>
             </button>
           </li>

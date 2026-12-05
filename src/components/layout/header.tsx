@@ -68,13 +68,15 @@ export function Header({ services }: { services: NavService[] }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
+    // Floating glass pill: the header overlaps the top of every page (-mb = its own height) so each dark hero runs
+    // under it; heroes add the same 84px to their top padding (see PageHero / home hero / HEADER_OFFSET).
+    <header className="pointer-events-none sticky top-0 z-50 -mb-[84px] h-[84px] px-3 pt-3 md:px-4">
       <div
         className={cn(
-          "relative mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 rounded-full border px-3 shadow-[0_10px_32px_-18px_rgb(9_34_22/0.45)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 md:px-4",
+          "pointer-events-auto relative mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-6 rounded-pill border pl-5 pr-2.5 transition-[background-color,border-color,box-shadow] duration-300 md:pl-7",
           scrolled
-            ? "border-[var(--line)] bg-[color-mix(in_oklab,var(--color-sand-50)_92%,white)]"
-            : "border-[rgb(15_23_20/0.08)] bg-[color-mix(in_oklab,var(--color-sand-50)_78%,transparent)]",
+            ? "border-[rgb(15_23_20/0.08)] bg-[rgb(248_247_243/0.86)] shadow-[0_10px_40px_-12px_rgb(9_34_22/0.35)] backdrop-blur-xl backdrop-saturate-150"
+            : "border-[rgb(255_255_255/0.5)] bg-[rgb(248_247_243/0.94)] shadow-[0_8px_30px_-14px_rgb(9_34_22/0.45)] backdrop-blur-xl",
         )}
       >
         <Link href="/" aria-label={`${site.name} home`} className="text-black">
@@ -137,7 +139,7 @@ export function Header({ services }: { services: NavService[] }) {
                       <div className="theme-forest col-span-4 flex flex-col justify-between rounded-md bg-[var(--surface)] p-6 text-[var(--fg)]">
                         <div>
                           <p className="eyebrow text-[var(--fg-muted)]">Not sure where to start?</p>
-                          <p className="mt-3 font-display text-xl font-bold leading-tight">Bring us the outcome. We&apos;ll design the mix.</p>
+                          <p className="mt-3 font-display text-xl font-medium leading-tight">Bring us the outcome. We&apos;ll design the mix.</p>
                           <p className="mt-3 text-sm text-[var(--fg-muted)]">One senior team integrates PR, research and behaviour change around a single objective.</p>
                         </div>
                         <Link href="/services" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">
@@ -187,12 +189,13 @@ export function Header({ services }: { services: NavService[] }) {
           </button>
           {menuMounted && <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} returnFocusRef={menuButtonRef} />}
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-6 bottom-0 h-px overflow-hidden rounded-full bg-[var(--line)]">
-          <div
-            className="h-full bg-accent-400 motion-reduce:transition-none"
-            style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
-          />
-        </div>
+      </div>
+      {/* Reading progress: a 2px amber line pinned to the very top of the viewport. */}
+      <div aria-hidden className="fixed inset-x-0 top-0 h-0.5">
+        <div
+          className="h-full bg-accent-400 motion-reduce:transition-none"
+          style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
+        />
       </div>
     </header>
   );
