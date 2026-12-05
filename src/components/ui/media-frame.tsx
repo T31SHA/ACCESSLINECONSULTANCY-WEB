@@ -9,7 +9,7 @@ export function MediaFrame({
   src, alt = "", label, className, sizes = "(min-width: 1024px) 50vw, 100vw", ratio = "aspect-[4/5]",
 }: { src?: string; alt?: string; label?: string; className?: string; sizes?: string; ratio?: string }) {
   return (
-    <div className={cn("duotone rounded-lg", ratio, className)}>
+    <div className={cn("duotone scroll-photo rounded-lg", ratio, className)}>
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
       ) : (

@@ -181,7 +181,8 @@
   .prose-site li + li { margin-top: 0.5em; }
 
   /* Duotone image treatment: forest shadows → mint highlights */
-  .duotone { position: relative; isolation: isolate; overflow: hidden; background: var(--color-forest-900); }
+  /* clip, not hidden: hidden would become the scrollport and stop photos fading with the page. */
+  .duotone { position: relative; isolation: isolate; overflow: clip; background: var(--color-forest-900); }
   .duotone img { filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; opacity: 0.9; }
   .duotone::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -339,8 +340,8 @@
 /* Scroll reveal (progressively enhanced: only hidden once JS marks <html>) */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 400ms var(--ease-out-expo), transform 400ms var(--ease-out-expo);
+  transform: translateY(22px);
+  transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
   transition-delay: calc(var(--reveal-i, 0) * 60ms);
 }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
@@ -358,6 +359,31 @@
 .page-enter { animation: page-in 500ms var(--ease-out-expo) both; }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* Scroll-linked photos. CSS only, compositor properties only (opacity + transform).
+   No scroll library: those hitch, fight the browser, and are a common source of mobile crashes.
+   Browsers without view timelines keep the still image. The hero photo stays fully
+   visible on entry so it can be the LCP element; it only softens as it leaves. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .scroll-photo {
+    animation: photo-in linear backwards, photo-out linear forwards;
+    animation-duration: auto, auto;
+    animation-timeline: view(), view();
+    animation-range: entry 0% cover 38%, exit 12% exit 88%;
+  }
+  .scroll-photo-exit {
+    animation: photo-out linear forwards;
+    animation-duration: auto;
+    animation-timeline: view();
+    animation-range: exit 8% exit 90%;
+  }
+}
+@keyframes photo-in {
+  from { opacity: 0.45; transform: scale(1.045); }
+}
+@keyframes photo-out {
+  to { opacity: 0.12; transform: translateY(-18px) scale(0.97); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -366,6 +392,8 @@
     scroll-behavior: auto !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; }
+  .scroll-photo,
+  .scroll-photo-exit { animation: none !important; }
 }
 
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
@@ -420,7 +448,8 @@
 
 /* Sheen: a diagonal light sweep on hover, CSS-only (no pointer-tracking JS). Applied to cards
    that already transition border/shadow on hover, for one extra moment of "this was made with care." */
-.sheen { position: relative; overflow: hidden; isolation: isolate; }
+/* clip, not hidden: hidden is a scrollport and would freeze scroll-linked photos. */
+.sheen { position: relative; overflow: clip; isolation: isolate; }
 .sheen::after {
   content: "";
   position: absolute;

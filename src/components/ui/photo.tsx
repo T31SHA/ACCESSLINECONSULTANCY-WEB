@@ -21,8 +21,11 @@ type Props = {
 /** Local stock photo from src/lib/images.ts, rendered with `fill` inside a fixed box so CLS stays 0. */
 export function Photo({ image, sizes, ratio = "aspect-[4/3]", className, imgClassName, hero, uncropped, quality = 65 }: Props) {
   const file = (!uncropped && image.crop) || image;
+  /* Full-bleed backgrounds (empty ratio) sit under text, so they stay still.
+     Framed photos reveal as they enter and fade as they leave the viewport. */
+  const motion = ratio === "" ? undefined : hero ? "scroll-photo-exit" : "scroll-photo";
   return (
-    <div className={cn("relative overflow-hidden bg-forest-900", ratio, className)}>
+    <div className={cn("relative overflow-clip bg-forest-900", ratio, motion, className)}>
       <Image
         src={file.src}
         alt={image.alt}
