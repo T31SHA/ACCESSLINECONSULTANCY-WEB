@@ -19,7 +19,6 @@ export type NavService = { slug: string; title: string; short: string; icon: str
 
 export function Header({ services }: { services: NavService[] }) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -31,7 +30,6 @@ export function Header({ services }: { services: NavService[] }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
     };
@@ -68,18 +66,9 @@ export function Header({ services }: { services: NavService[] }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    // Floating glass pill: the header overlaps the top of every page (-mb = its own height) so each dark hero runs
-    // under it; heroes add the same 84px to their top padding (see PageHero / home hero / HEADER_OFFSET).
-    <header className="pointer-events-none sticky top-0 z-50 -mb-[84px] h-[84px] px-3 pt-3 md:px-4">
-      <div
-        className={cn(
-          "pointer-events-auto relative mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-6 rounded-pill border pl-5 pr-2.5 transition-[background-color,border-color,box-shadow] duration-300 md:pl-7",
-          scrolled
-            ? "border-[rgb(15_23_20/0.08)] bg-[rgb(248_247_243/0.86)] shadow-[0_10px_40px_-12px_rgb(9_34_22/0.35)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-[rgb(255_255_255/0.5)] bg-[rgb(248_247_243/0.94)] shadow-[0_8px_30px_-14px_rgb(9_34_22/0.45)] backdrop-blur-xl",
-        )}
-      >
-        <Link href="/" aria-label={`${site.name} home`} className="text-black">
+    <header className="theme-forest sticky top-0 z-50 border-b border-white/10 bg-forest-900/95 text-sand-50 backdrop-blur-md">
+      <div className="container-site relative flex h-16 items-center justify-between gap-6 md:h-[72px]">
+        <Link href="/" aria-label={`${site.name} home`} className="text-sand-50">
           <Logo />
         </Link>
 
@@ -104,8 +93,8 @@ export function Header({ services }: { services: NavService[] }) {
                       setMegaOpen((o) => !o);
                     }}
                     className={cn(
-                      "inline-flex min-h-11 items-center gap-1 rounded-pill px-4 text-[0.9375rem] font-medium transition-colors hover:bg-mint-50",
-                      (isActive(item.href) || megaOpen) && "bg-mint-50 font-semibold text-forest-700",
+                      "inline-flex min-h-11 items-center gap-1 px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sand-50/75 transition-colors hover:text-sand-50",
+                      (isActive(item.href) || megaOpen) && "text-accent-400",
                     )}
                   >
                     {item.label}
@@ -118,7 +107,7 @@ export function Header({ services }: { services: NavService[] }) {
                   >
                     {/* Anchored to the header container (not the trigger), so it never clips at 1024–1280px. */}
                     <div className="container-site pt-2">
-                    <div className="mx-auto grid w-[min(920px,calc(100vw-48px))] grid-cols-12 gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] p-3 shadow-hover">
+                    <div className="mx-auto grid w-[min(920px,calc(100vw-48px))] grid-cols-12 gap-2 border border-[var(--line)] bg-sand-50 p-3 text-ink-950 shadow-hover [--fg:var(--color-ink-950)] [--fg-muted:var(--color-slate-600)]">
                       <ul className="col-span-8 grid grid-cols-2 gap-1">
                         {services.map((s) => (
                           <li key={s.slug}>
@@ -156,8 +145,8 @@ export function Header({ services }: { services: NavService[] }) {
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "inline-flex min-h-11 items-center rounded-pill px-4 text-[0.9375rem] font-medium transition-colors hover:bg-mint-50",
-                      isActive(item.href) && "bg-mint-50 font-semibold text-forest-700",
+                      "inline-flex min-h-11 items-center px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sand-50/75 transition-colors hover:text-sand-50",
+                      isActive(item.href) && "text-accent-400",
                     )}
                   >
                     {item.label}
@@ -173,7 +162,7 @@ export function Header({ services }: { services: NavService[] }) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-pill hover:bg-[var(--line)] lg:hidden"
+            className="inline-flex size-11 items-center justify-center text-sand-50 hover:text-accent-400 lg:hidden"
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={mobileOpen}
@@ -190,7 +179,7 @@ export function Header({ services }: { services: NavService[] }) {
           {menuMounted && <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} returnFocusRef={menuButtonRef} />}
         </div>
       </div>
-      {/* Reading progress: a 2px amber line pinned to the very top of the viewport. */}
+      {/* Reading progress: a 2px lime line pinned to the very top of the viewport. */}
       <div aria-hidden className="fixed inset-x-0 top-0 h-0.5">
         <div
           className="h-full bg-accent-400 motion-reduce:transition-none"

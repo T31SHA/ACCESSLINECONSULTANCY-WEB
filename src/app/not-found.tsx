@@ -6,7 +6,7 @@ export const metadata = { title: "Page not found", robots: { index: false } };
 export default function NotFound() {
   return (
     <SiteChrome>
-      <section className="container-site section relative overflow-hidden pt-[calc(var(--section-y)+84px)]">
+      <section className="container-site section relative overflow-hidden">
         <div aria-hidden className="topo pointer-events-none absolute -right-40 top-0 h-[640px] w-[900px] opacity-[0.08]" />
         <p className="eyebrow text-[var(--fg-muted)]">404</p>
         <h1 className="relative mt-6 max-w-[14ch] text-display">This line doesn&apos;t lead anywhere.</h1>

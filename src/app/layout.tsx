@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { fraunces, frauncesItalic, manrope, plexMono } from "@/lib/fonts";
+import { instrument, instrumentItalic, outfit, plexMono } from "@/lib/fonts";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#014F29", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-KE" className={`${fraunces.variable} ${frauncesItalic.variable} ${manrope.variable} ${plexMono.variable}`}>
+    <html lang="en-KE" className={`${instrument.variable} ${instrumentItalic.variable} ${outfit.variable} ${plexMono.variable}`}>
       <body>{children}</body>
     </html>
   );

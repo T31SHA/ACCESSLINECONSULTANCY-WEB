@@ -9,7 +9,6 @@ import { TestimonialSlider } from "@/components/blocks/testimonial-slider";
 import { CaseStudyCard } from "@/components/cards/case-study-card";
 import { IndustryTile } from "@/components/cards/industry-tile";
 import { PostCard } from "@/components/cards/post-card";
-import { ServiceCard } from "@/components/cards/service-card";
 import { LazyShortLeadForm } from "@/components/forms/lazy-short-lead-form";
 import { ButtonLink } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -17,7 +16,7 @@ import { Photo, PhotoScrim } from "@/components/ui/photo";
 import { Overline, SectionHeading } from "@/components/ui/section-heading";
 import { approach, site } from "@/content/site";
 import { getCaseStudies, getClientLogos, getIndustries, getPosts, getServices, getSiteSettings, getTestimonials } from "@/lib/content";
-import { images } from "@/lib/images";
+import { images, serviceImages } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -42,36 +41,41 @@ export default async function HomePage() {
   const industryTitle = (slug: string) => industries.find((i) => i.slug === slug)?.title;
   return (
     <>
-      {/* ─── Hero: editorial 12-col split on deep forest ─── */}
-      <section className="theme-forest grain relative isolate overflow-clip bg-[var(--surface)] text-[var(--fg)]" aria-labelledby="hero-title">
-        <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.04]" />
-        <div aria-hidden className="pointer-events-none absolute -left-40 -top-48 -z-10 size-[560px] rounded-full bg-accent-400/25 blur-[130px]" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-20%] -z-10 size-[460px] rounded-full bg-forest-500/40 blur-[110px]" />
-        <div className="container-site relative flex flex-col gap-12 pb-10 pt-[124px] md:gap-16 md:pt-[148px]">
-          {/* Meta row: positioning + scope, single line from sm up (a re-wrap on font swap would shift the hero). */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-            <Overline className="whitespace-nowrap">{site.positioning}</Overline>
-            <p className="readout inline-flex items-center gap-2 self-start whitespace-nowrap rounded-pill border border-[var(--line)] px-3 py-1.5 text-[var(--fg-muted)] sm:self-auto">
-              <span aria-hidden className="size-1.5 rounded-pill bg-accent-400" />
+      {/* ─── Hero: full-bleed Nairobi photograph, type set over the scrim ─── */}
+      <section className="theme-forest grain relative isolate min-h-[calc(100svh-4rem)] overflow-clip bg-forest-900 text-sand-50 md:min-h-[calc(100svh-4.5rem)]" aria-labelledby="hero-title">
+        <Photo
+          image={images["hero-nairobi-skyline"]}
+          hero
+          uncropped
+          ratio=""
+          quality={65}
+          className="absolute inset-0 -z-10"
+          sizes="100vw"
+        />
+        <PhotoScrim className="-z-10" />
+        <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-40" />
+        <div className="container-site relative flex min-h-[calc(100svh-4rem)] flex-col justify-between gap-8 py-6 md:min-h-[calc(100svh-4.5rem)] md:py-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <Overline className="text-sand-50">{site.positioning}</Overline>
+            <p className="readout inline-flex items-center gap-2 self-start whitespace-nowrap border border-white/20 px-3 py-1.5 text-sand-50 sm:self-auto">
+              <span aria-hidden className="size-1.5 bg-accent-400" />
               {services.length} disciplines · {industries.length} sectors
             </p>
           </div>
 
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-8">
-              {/* One line per phrase at every width (widest line ≈ 7.9em in Fraunces), so the font swap can't
-                  change the line count and shift the content below (CLS). */}
-              <h1 id="hero-title" className="text-display whitespace-nowrap [font-size:min(var(--text-display),calc((100vw-48px)/8.2))] lg:[font-size:min(var(--text-display),calc((min(100vw,1320px)-48px)*0.66/6.6))]">
+              {/* One line per phrase at every width, so the font swap can't change the line count (CLS). */}
+              <h1 id="hero-title" className="text-display whitespace-nowrap [font-size:min(var(--text-display),calc((100vw-40px)/9.4))] lg:[font-size:min(var(--text-display),calc((min(100vw,1320px)-80px)/11))]">
                 {heroLines.map((line, i) => (
                   <span key={line} className="split-line" style={{ ["--line-i" as string]: i }}>
                     {i === 0 ? <em className="text-accent-400">{line}</em> : <span className="text-sand-50">{line}</span>}
                   </span>
                 ))}
               </h1>
-              <p className="mt-8 max-w-[52ch] text-lg text-mint-200 md:text-xl">
+              <p className="mt-8 max-w-[46ch] text-lg text-sand-50 md:text-xl">
                 Strategic communications, PR and behaviour change for corporates, NGOs and governments, built in Nairobi for audiences across the continent.
               </p>
-              {/* Stacked full-width on mobile so the row count never depends on which font has loaded. */}
               <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
                 <Magnetic><ButtonLink href="/contact" size="lg" withArrow className="w-full sm:w-auto">Start a project</ButtonLink></Magnetic>
                 <ButtonLink href={caseStudies.length ? "/work" : "/services"} variant="outline" size="lg" prefetch={false} className="w-full sm:w-auto">
@@ -80,32 +84,24 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Editorial dispatch card */}
-            <aside aria-label="From our Nairobi office" className="rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface-raised)] p-3 shadow-hover lg:col-span-4">
-              <div className="relative">
-                <Photo image={images["hero-nairobi-skyline"]} hero ratio="aspect-[16/10]" className="rounded-[1.15rem]"
-                  sizes="(min-width: 1320px) 400px, (min-width: 1024px) 30vw, calc(100vw - 72px)" />
-                <p className="readout absolute bottom-3 left-3 rounded-pill bg-forest-900/85 px-3 py-1.5 text-sand-50 backdrop-blur-sm">Nairobi CBD</p>
-              </div>
-              <div className="px-2 pb-1 pt-5">
-                <Overline>From our Nairobi office</Overline>
-                <p className="mt-4 font-display text-xl leading-snug text-[var(--fg)]">
-                  Counsel for boardrooms, ministries and NGOs, delivered by senior people from our Nairobi headquarters.
-                </p>
-                <Link href="/about" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">
-                  Inside Accessline <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-                </Link>
-              </div>
+            <aside aria-label="From our Nairobi office" className="border border-white/20 bg-forest-900/55 p-6 backdrop-blur-md lg:col-span-4">
+              <p className="readout text-accent-400">Nairobi CBD</p>
+              <Overline className="mt-5 text-sand-50">From our Nairobi office</Overline>
+              <p className="mt-4 font-display text-2xl leading-snug text-sand-50">
+                Counsel for boardrooms, ministries and NGOs, delivered by senior people from our Nairobi headquarters.
+              </p>
+              <Link href="/about" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">
+                Inside Accessline <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+              </Link>
             </aside>
           </div>
 
-          {/* Credibility pillars (independent of sample content) */}
-          <ul className="grid gap-3 md:grid-cols-3">
+          <ul className="grid border-t border-white/15 md:grid-cols-3">
             {pillars.map((p, i) => (
-              <li key={p.title} className="rounded-[1.35rem] border border-[var(--line)] bg-[color-mix(in_oklab,var(--surface-raised)_88%,transparent)] p-5 md:p-6">
-                <p className="font-display text-2xl italic leading-none text-accent-400">{`0${i + 1}`}</p>
-                <p className="mt-3 text-base font-bold leading-tight">{p.title}</p>
-                <p className="mt-1.5 text-[0.9375rem] text-[var(--fg-muted)]">{p.body}</p>
+              <li key={p.title} className="border-white/15 py-5 md:px-6 md:py-6 md:first:pl-0 md:[&:not(:last-child)]:border-r">
+                <p className="font-display text-3xl italic leading-none text-accent-400">{`0${i + 1}`}</p>
+                <p className="mt-3 text-base font-semibold leading-tight">{p.title}</p>
+                <p className="mt-1.5 text-[0.9375rem] text-sand-50/80">{p.body}</p>
               </li>
             ))}
           </ul>
@@ -136,38 +132,48 @@ export default async function HomePage() {
           title={<span id="services-title">{services.length} disciplines. One clear narrative.</span>}
           action={<ButtonLink href="/services" variant="arrow">All services</ButtonLink>}
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-          {services.map((s, i) => (
-            <ServiceCard
-              key={s.slug}
-              service={s}
-              index={i}
-              mobileThumb={false}
-              className={i === 0 ? "lg:col-span-2 lg:row-span-2" : undefined}
-            />
-          ))}
-          {/* Close the bento: at lg the featured card fills 4 cells, so 4 + (n - 1) cells are used; a CTA tile
-              takes whatever is left of the last row (and the full row at sm, where n is even). */}
-          {(() => {
-            const rem = (services.length + 3) % 4;
-            if (!rem) return null;
-            const span = ({ 1: "lg:col-span-3", 2: "lg:col-span-2", 3: "lg:col-span-1" } as const)[rem as 1 | 2 | 3];
+        <ul className="border-t border-[var(--line)]">
+          {services.map((s, i) => {
+            const photo = serviceImages[s.slug];
             return (
-              <div className={cn("theme-forest grain relative isolate flex flex-col justify-end gap-8 overflow-hidden rounded-[1.35rem] bg-[var(--surface)] p-6 text-[var(--fg)] sm:col-span-2 md:p-8 lg:p-10", span, services.length % 2 && "sm:col-span-1")}>
-                <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.06]" />
-                <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-accent-400/20 blur-[90px]" />
-                <div>
-                  <Overline className="mb-5">One senior team</Overline>
-                  <p className="max-w-[22ch] font-display text-[clamp(1.75rem,1.2rem+1.4vw,2.75rem)] leading-[1.08] tracking-[-0.02em]">Not sure which discipline? <em className="text-accent-400">Bring us the outcome.</em></p>
-                  <p className="mt-4 max-w-[46ch] text-[var(--fg-muted)]">We integrate PR, research and behaviour change around a single objective, then staff it with the people who will actually do the work.</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <ButtonLink href="/contact" withArrow>Start a project</ButtonLink>
-                  <ButtonLink href="/services" variant="arrow" className="text-sand-50">Compare services</ButtonLink>
-                </div>
-              </div>
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  data-reveal
+                  className="group grid gap-4 border-b border-[var(--line)] py-6 transition-colors hover:bg-mint-50 sm:grid-cols-12 sm:items-center sm:gap-6 sm:py-7"
+                >
+                  <span className="font-display text-3xl italic leading-none text-forest-700 sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="sm:col-span-6">
+                    <h3 className="font-display text-[clamp(1.75rem,1.2rem+1.2vw,2.5rem)] leading-none tracking-[-0.03em]">{s.title}</h3>
+                    <span className="mt-2 block max-w-[52ch] text-[0.9375rem] text-[var(--fg-muted)]">{s.short}</span>
+                  </span>
+                  {photo ? (
+                    <Photo
+                      image={photo}
+                      ratio="aspect-[16/10]"
+                      className="hidden sm:col-span-4 sm:col-start-9 sm:block"
+                      sizes="(min-width: 1024px) 280px, 30vw"
+                      imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <span className="hidden sm:col-span-4 sm:block" />
+                  )}
+                </Link>
+              </li>
             );
-          })()}
+          })}
+        </ul>
+        <div className="theme-forest grain relative isolate mt-8 flex flex-col justify-between gap-8 overflow-hidden bg-[var(--surface)] p-6 text-[var(--fg)] md:flex-row md:items-end md:p-10">
+          <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.06]" />
+          <div>
+            <Overline className="mb-5">One senior team</Overline>
+            <p className="max-w-[18ch] font-display text-[clamp(1.75rem,1.2rem+1.4vw,2.75rem)] leading-[1.02] tracking-[-0.03em]">Not sure which discipline? <em className="text-accent-400">Bring us the outcome.</em></p>
+            <p className="mt-4 max-w-[46ch] text-[var(--fg-muted)]">We integrate PR, research and behaviour change around a single objective, then staff it with the people who will actually do the work.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href="/contact" withArrow>Start a project</ButtonLink>
+            <ButtonLink href="/services" variant="arrow" className="text-sand-50">Compare services</ButtonLink>
+          </div>
         </div>
       </section>
 
@@ -192,14 +198,11 @@ export default async function HomePage() {
       <section className={cn("section", !caseStudies.length && "theme-dark bg-[var(--surface)] text-[var(--fg)]")} aria-labelledby="approach-title">
         <div className="container-site">
           <SectionHeading overline="How we work" title={<span id="approach-title">Four steps from noise to narrative.</span>} />
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid border-t border-[var(--line)] md:grid-cols-2 lg:grid-cols-4">
             {approach.map((a) => (
-              <li key={a.n} data-reveal className="flex flex-col rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface-raised)] p-8">
-                <p className="flex items-center gap-3">
-                  <span className={cn("font-display text-4xl italic leading-none", caseStudies.length ? "text-forest-500" : "text-accent-400")}>{a.n}</span>
-                  <span aria-hidden className="readout-line text-[var(--fg-muted)]" />
-                </p>
-                <h3 className="mt-10 text-h3">{a.title}</h3>
+              <li key={a.n} data-reveal className="flex flex-col border-b border-[var(--line)] py-8 md:border-r md:px-6 md:first:pl-0 lg:[&:nth-child(2)]:border-r lg:[&:nth-child(4)]:border-r-0">
+                <p className={cn("font-display text-5xl italic leading-none", caseStudies.length ? "text-forest-700" : "text-accent-400")}>{a.n}</p>
+                <h3 className="mt-8 text-h3">{a.title}</h3>
                 <p className="mt-3 text-[var(--fg-muted)]">{a.body}</p>
               </li>
             ))}
@@ -245,11 +248,10 @@ export default async function HomePage() {
       )}
 
       {/* ─── CTA + short form ─── */}
-      <section className="container-site pb-6 md:pb-10" aria-labelledby="cta-title">
-        <div className="theme-forest on-photo grain relative isolate overflow-hidden rounded-[1.75rem] bg-[var(--surface)] md:rounded-[2.25rem]">
+      <section className="theme-forest on-photo grain relative isolate overflow-hidden bg-forest-900" aria-labelledby="cta-title">
         <Photo image={images["home-cta-nairobi-cbd-night"]} sizes="100vw" ratio="" quality={50} className="absolute inset-0 -z-10" />
         <PhotoScrim className="-z-10" />
-        <div className="section relative grid gap-12 px-6 md:px-12 lg:grid-cols-12">
+        <div className="section container-site relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="cta-title" className="text-display">Let&apos;s talk.</h2>
             <p className="mt-6 max-w-[40ch] text-lg text-[var(--fg-muted)]">A senior reply, not an account-exec relay.</p>
@@ -258,10 +260,9 @@ export default async function HomePage() {
               <li><Link href="/contact" prefetch={false} className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"><ArrowDownRight aria-hidden className="size-4" /> Detailed brief form</Link></li>
             </ul>
           </div>
-          <div className="rounded-lg bg-sand-50 p-6 text-ink-950 [--fg:var(--color-ink-950)] [--fg-muted:var(--color-slate-600)] [--line:rgb(15_23_20/0.12)] [--surface-raised:#fff] md:p-10 lg:col-span-7">
+          <div className="bg-sand-50 p-6 text-ink-950 [--fg:var(--color-ink-950)] [--fg-muted:var(--color-slate-600)] [--line:rgb(15_23_20/0.12)] [--surface-raised:#fff] md:p-10 lg:col-span-7">
             <LazyShortLeadForm />
           </div>
-        </div>
         </div>
       </section>
       </Suspense>
