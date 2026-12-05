@@ -43,7 +43,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ─── Hero: editorial 12-col split on deep forest ─── */}
-      <section className="theme-forest grain relative isolate overflow-hidden bg-[var(--surface)] text-[var(--fg)]" aria-labelledby="hero-title">
+      <section className="theme-forest grain relative isolate overflow-clip bg-[var(--surface)] text-[var(--fg)]" aria-labelledby="hero-title">
         <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.04]" />
         <div aria-hidden className="pointer-events-none absolute -left-40 -top-48 -z-10 size-[560px] rounded-full bg-accent-400/25 blur-[130px]" />
         <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-20%] -z-10 size-[460px] rounded-full bg-forest-500/40 blur-[110px]" />

@@ -11,7 +11,7 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
 
 function Portrait({ m, sizes }: { m: TeamMember; sizes: string }) {
   return (
-    <div className="duotone relative aspect-[4/5] rounded-lg">
+    <div className="duotone scroll-photo relative aspect-[4/5] rounded-lg">
       {m.photo ? (
         <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes={sizes} className="object-cover" />
       ) : (
@@ -30,7 +30,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
         {members.map((m) => (
           <li key={m.slug} data-reveal>
             <button type="button" onClick={() => setOpen(m)} className="group block w-full text-left" aria-haspopup="dialog">
-              <div className="overflow-hidden rounded-lg transition-shadow group-hover:shadow-hover">
+              <div className="overflow-clip rounded-lg transition-shadow group-hover:shadow-hover">
                 <Portrait m={m} sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
               <p className="mt-5 font-display text-xl font-medium group-hover:underline group-hover:underline-offset-4">{m.name}</p>

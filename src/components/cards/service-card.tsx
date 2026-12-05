@@ -19,7 +19,7 @@ export function ServiceCard({ service, index, mobileThumb = true, className }: {
       href={`/services/${service.slug}`}
       data-reveal
       className={cn(
-        "group sheen relative flex flex-row overflow-hidden rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface-raised)] transition-[background-color,color,border-color,box-shadow] duration-300 hover:border-forest-900 hover:bg-forest-900 hover:text-sand-50 hover:shadow-hover sm:flex-col",
+        "group sheen relative flex flex-row overflow-clip rounded-[1.35rem] border border-[var(--line)] bg-[var(--surface-raised)] transition-[background-color,color,border-color,box-shadow] duration-300 hover:border-forest-900 hover:bg-forest-900 hover:text-sand-50 hover:shadow-hover sm:flex-col",
         className,
       )}
     >
