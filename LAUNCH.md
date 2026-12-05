@@ -17,11 +17,11 @@ Full detail and file locations are in **CONTENT.md**. In Studio, every item belo
 - [ ] **Jobs:** live vacancies (or none; the page says "No open roles right now")
 - [ ] **Photography:** licensed stock in place (`src/lib/images.ts`, credits on /terms); swap in authentic Nairobi/work imagery when available. Team stays on monogram placeholders until real portraits arrive
 - [ ] **Social profiles:** real URLs (Studio → Site settings)
-- [ ] **WhatsApp:** confirm WhatsApp is active on +254 729 963 218
+- [ ] **WhatsApp:** confirm WhatsApp is active on +254 727 684 443
 - [ ] **Legal review** of /privacy and /terms (Kenya DPA 2019); register with the ODPC if required
 - [ ] Final **proofread** of all copy
 
-Already settled: company name *Accessline Consultancy Limited*; contacts 10th Floor, Ecobank Towers, Nairobi · +254 729 963 218 (`src/content/site.ts`). Contact email = `NEXT_PUBLIC_CONTACT_EMAIL` (default info@accesslineconsultancy.com; confirm the mailbox is still valid).
+Already settled: company name *Accessline Consultancy Limited*; contacts 10th Floor, Ecobank Towers, Nairobi · +254 727 684 443 (`src/content/site.ts`). Contact email = `NEXT_PUBLIC_CONTACT_EMAIL` (default info@accesslineconsultancy.com; confirm the mailbox is still valid).
 
 ## 2. Accounts & environment keys (Hostinger hPanel → Environment variables)
 
@@ -62,7 +62,7 @@ Must **not** be set in Production: `ADMIN_PASSWORD`, `E2E_EXPOSE_TOKENS`, `SANIT
 
 - [ ] Google Search Console: verify domain, submit `/sitemap.xml`, request indexing of key pages
 - [ ] Bing Webmaster Tools: import from Search Console
-- [ ] Google Business Profile: NAP must match exactly (Accessline Consultancy Limited · 10th Floor, Ecobank Towers, Nairobi · +254 729 963 218)
+- [ ] Google Business Profile: NAP must match exactly (Accessline Consultancy Limited · 10th Floor, Ecobank Towers, Nairobi · +254 727 684 443)
 - [ ] Sentry receives a test error; Plausible shows traffic and goal conversions
 - [ ] Retire WordPress: export a final backup, then shut down hosting (the public `/wp-json/wp/v2/users` exposure ends here)
 - [ ] After 2–4 weeks: check field Core Web Vitals (CrUX / Search Console) against LCP < 2.0 s, INP < 200 ms, CLS < 0.05
