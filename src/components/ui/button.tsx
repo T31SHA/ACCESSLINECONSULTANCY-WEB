@@ -10,7 +10,7 @@ const base =
   "group inline-flex min-h-11 items-center justify-center gap-2 font-semibold disabled:pointer-events-none disabled:opacity-50";
 
 // primary + outline are liquid glass pills (.liquid in globals.css): they lift on hover, a new colour rises
-// from the base, press squashes them and a ring ripples out. Amber stays reserved for primary CTAs.
+// from the base, press squashes them and a ring ripples out. Primary rests on official emerald (lime on dark).
 const variants: Record<ButtonVariant, string> = {
   primary: "liquid liquid-primary rounded-pill",
   outline: "liquid liquid-outline rounded-pill border border-current",

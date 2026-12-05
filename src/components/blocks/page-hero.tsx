@@ -14,7 +14,7 @@ export function PageHero({ crumbs, overline, title, lede, children, image }: {
   image?: SiteImage;
 }) {
   return (
-    <section className="theme-forest on-photo grain relative isolate mb-10 overflow-hidden rounded-b-[1.75rem] bg-[var(--surface)] text-[var(--fg)] md:mb-14 md:rounded-b-[2.75rem]">
+    <section className="theme-forest on-photo grain relative isolate mb-10 overflow-hidden border-b border-white/10 bg-[var(--surface)] text-[var(--fg)] md:mb-14">
       <div aria-hidden className="topo pointer-events-none absolute -right-40 -top-20 -z-10 h-[640px] w-[900px] text-sand-50 opacity-[0.05]" />
       {image && (
         <>
@@ -22,7 +22,7 @@ export function PageHero({ crumbs, overline, title, lede, children, image }: {
           <PhotoScrim className="-z-10" />
         </>
       )}
-      <div className="container-site relative pb-16 pt-[140px] md:pb-24 md:pt-[164px]">
+      <div className="container-site relative pb-16 pt-12 md:pb-24 md:pt-16">
         <div className="max-w-[72ch]">
           <Breadcrumbs items={crumbs} />
           {overline && <Overline className="mb-6">{overline}</Overline>}
