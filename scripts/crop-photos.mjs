@@ -10,7 +10,7 @@ import sharp from "sharp";
 
 const root = path.join(import.meta.dirname, "..", "public", "images");
 // Vertical focal point (0 = top, 1 = bottom) per photo; default centre-high for people shots.
-const focus = { "about-nairobi-skyscrapers": 0.3, "contact-nairobi-sunset": 0.5, "industry-environment-sustainability": 0.5, "industry-technology": 0.12, "work-case-study-media-production": 0.12 };
+const focus = { "about-nairobi-skyscrapers": 0.3, "contact-nairobi-sunset": 0.5, "industry-environment-sustainability": 0.5, "industry-technology": 0.12, "service-business-development": 0.32, "work-case-study-media-production": 0.12 };
 
 for (const dir of await readdir(root)) {
   for (const file of await readdir(path.join(root, dir))) {
