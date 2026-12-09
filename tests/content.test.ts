@@ -29,8 +29,8 @@ describe("site facts", () => {
     expect(site.whatsapp).toBe("https://wa.me/254727684443");
     expect(site.address.street).toBe("10th Floor, Ecobank Towers");
     expect(JSON.stringify(site)).not.toMatch(/gmail|700 000|Ltd"|729 ?963 ?218/);
-    if (!process.env.NEXT_PUBLIC_SITE_URL) expect(site.url).toBe("https://slategrey-deer-824136.hostingersite.com");
-    expect(site.url).not.toMatch(/accesslineconsultancy\.com|\/$/);
+    if (!process.env.NEXT_PUBLIC_SITE_URL) expect(site.url).toBe("https://accesslineconsultancy.com");
+    expect(site.url).not.toMatch(/hostingersite\.com|\/$/);
   });
 });
 

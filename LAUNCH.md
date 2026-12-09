@@ -28,7 +28,7 @@ Already settled: company name *Accessline Consultancy Limited*; contacts 10th Fl
 | | Key(s) | Done |
 |---|---|---|
 | Launch gate | `HIDE_SAMPLE_CONTENT=true` | [ ] |
-| Site URL | `NEXT_PUBLIC_SITE_URL=https://slategrey-deer-824136.hostingersite.com` (switch to the new domain when set, then rebuild) | [ ] |
+| Site URL | `NEXT_PUBLIC_SITE_URL=https://accesslineconsultancy.com` (no trailing slash; rebuild after any change) | [ ] |
 | Email (forms) | `LEADS_INBOX`, `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` (Gmail App Password) or `RESEND_API_KEY` | [ ] |
 | Sanity | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET` (+ seed, editors invited, CORS origin) | [ ] |
 | Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | [ ] |

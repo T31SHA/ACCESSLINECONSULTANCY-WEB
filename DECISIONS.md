@@ -47,7 +47,7 @@ Decisions made autonomously during the build. Each lists the choice and why.
 Every page renders with an empty environment; the Studio shows a "not configured" notice. Plausible, Turnstile and booking CTAs are simply absent. Endpoints that would otherwise *lose user data* fail honestly in production with a 503 telling the visitor to email the configured contact address: any form submission when no email transport is configured. Use `EMAIL_DRY_RUN=1` locally.
 
 ## New domain, no legacy redirects (2026-11-03)
-This is a new site, not a replacement of the old WordPress site, so the WordPress 301s (`/about-us`, `/wp-json/*`, …) were dropped. Every absolute URL (metadataBase, canonicals, sitemap, robots, OG, JSON-LD, email links) derives from `NEXT_PUBLIC_SITE_URL`, defaulting to the Hostinger preview domain until the new domain is set.
+This is a new site, not a replacement of the old WordPress site, so the WordPress 301s (`/about-us`, `/wp-json/*`, …) were dropped. Every absolute URL (metadataBase, canonicals, sitemap, robots, OG, JSON-LD, email links) derives from `NEXT_PUBLIC_SITE_URL`, defaulting to `https://accesslineconsultancy.com`.
 
 ## Stock photography (2026-11-03)
 Licensed Pexels/Unsplash photos (no attribution required; credited on /terms anyway) replace the duotone placeholders. One typed map, `src/lib/images.ts`, holds src/alt/width/height/credit; sections read only from it. Rules: only the home hero is `priority`; everything else lazy-loads with accurate `sizes` (project breakpoints: sm 768 · md 1024 · lg 1280, container 1320 px); text sits on photos only over the #014F29 scrim at 80% (fading to 60% on the text-free side), with sand-50 copy (≥5:1 worst case). Team members keep monogram placeholders (no stock faces).
