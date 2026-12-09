@@ -16,7 +16,7 @@ export function CaseStudyCard({ cs, industryTitle }: { cs: CaseStudy; industryTi
   return (
     <article
       data-reveal
-      className="group sheen relative flex flex-col rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] p-4 transition-[border-color,box-shadow] duration-300 hover:border-accent-400/50 hover:shadow-hover"
+      className="depth-card group sheen relative flex flex-col rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] p-4 hover:border-accent-400/50"
     >
       <div className="relative overflow-clip rounded-md">
         {photo ? (

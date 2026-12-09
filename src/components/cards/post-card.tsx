@@ -11,7 +11,7 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
   // Large = full container width (insights featured); small = 3-up grid from md (1024px).
   const sizes = large ? "(min-width: 1320px) 1280px, 100vw" : "(min-width: 1320px) 420px, (min-width: 1024px) 33vw, 100vw";
   return (
-    <article data-reveal className="group relative flex flex-col">
+    <article data-reveal className="depth-card group relative flex flex-col">
       <div className="overflow-clip rounded-lg border border-[var(--line)] transition-[border-color,box-shadow] duration-300 group-hover:border-accent-400/50 group-hover:shadow-hover">
         {post.image ? (
           <MediaFrame src={post.image} alt={post.imageAlt} ratio={ratio} sizes={sizes} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />

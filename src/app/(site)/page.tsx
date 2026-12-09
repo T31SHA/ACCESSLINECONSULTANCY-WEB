@@ -12,6 +12,7 @@ import { PostCard } from "@/components/cards/post-card";
 import { LazyShortLeadForm } from "@/components/forms/lazy-short-lead-form";
 import { ButtonLink } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/magnetic";
+import { Stage, Tilt } from "@/components/ui/tilt";
 import { Photo, PhotoScrim } from "@/components/ui/photo";
 import { Overline, SectionHeading } from "@/components/ui/section-heading";
 import { approach, site } from "@/content/site";
@@ -42,14 +43,14 @@ export default async function HomePage() {
   return (
     <>
       {/* ─── Hero: full-bleed Nairobi photograph, type set over the scrim ─── */}
-      <section className="theme-forest grain relative isolate min-h-[calc(100svh-4rem)] overflow-clip bg-forest-900 text-sand-50 md:min-h-[calc(100svh-4.5rem)]" aria-labelledby="hero-title">
+      <Stage labelledBy="hero-title" className="theme-forest grain relative isolate min-h-[calc(100svh-4rem)] overflow-clip bg-forest-900 text-sand-50 md:min-h-[calc(100svh-4.5rem)]">
         <Photo
           image={images["hero-nairobi-skyline"]}
           hero
           uncropped
           ratio=""
           quality={65}
-          className="absolute inset-0 -z-10"
+          className="hero-backplane absolute inset-0 -z-10"
           sizes="100vw"
         />
         <PhotoScrim className="-z-10" />
@@ -66,7 +67,7 @@ export default async function HomePage() {
           <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-8">
               {/* One line per phrase at every width, so the font swap can't change the line count (CLS). */}
-              <h1 id="hero-title" className="text-display whitespace-nowrap [font-size:min(var(--text-display),calc((100vw-40px)/9.4))] lg:[font-size:min(var(--text-display),calc((min(100vw,1320px)-80px)/11))]">
+              <h1 id="hero-title" className="type-depth text-display whitespace-nowrap [font-size:min(var(--text-display),calc((100vw-40px)/9.4))] lg:[font-size:min(var(--text-display),calc((min(100vw,1320px)-80px)/11))]">
                 {heroLines.map((line, i) => (
                   <span key={line} className="split-line" style={{ ["--line-i" as string]: i }}>
                     {i === 0 ? <em className="text-accent-400">{line}</em> : <span className="text-sand-50">{line}</span>}
@@ -84,16 +85,18 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <aside aria-label="From our Nairobi office" className="border border-white/20 bg-forest-900/55 p-6 backdrop-blur-md lg:col-span-4">
-              <p className="readout text-accent-400">Nairobi CBD</p>
-              <Overline className="mt-5 text-sand-50">From our Nairobi office</Overline>
-              <p className="mt-4 font-display text-2xl leading-snug text-sand-50">
-                Counsel for boardrooms, ministries and NGOs, delivered by senior people from our Nairobi headquarters.
-              </p>
-              <Link href="/about" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">
-                Inside Accessline <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-              </Link>
-            </aside>
+            <Tilt className="slab-glass border border-white/25 p-6 lg:col-span-4">
+              <aside aria-label="From our Nairobi office">
+                <p className="readout text-accent-400">Nairobi CBD</p>
+                <Overline className="mt-5 text-sand-50">From our Nairobi office</Overline>
+                <p className="mt-4 font-display text-2xl leading-snug text-sand-50">
+                  Counsel for boardrooms, ministries and NGOs, delivered by senior people from our Nairobi headquarters.
+                </p>
+                <Link href="/about" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-400 underline-offset-4 hover:underline">
+                  Inside Accessline <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+                </Link>
+              </aside>
+            </Tilt>
           </div>
 
           <ul className="grid border-t border-white/15 md:grid-cols-3">
@@ -106,7 +109,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Stage>
 
       <SectorTicker items={industries} />
 
@@ -148,13 +151,14 @@ export default async function HomePage() {
                     <span className="mt-2 block max-w-[52ch] text-[0.9375rem] text-[var(--fg-muted)]">{s.short}</span>
                   </span>
                   {photo ? (
-                    <Photo
-                      image={photo}
-                      ratio="aspect-[16/10]"
-                      className="hidden sm:col-span-4 sm:col-start-9 sm:block"
-                      sizes="(min-width: 1024px) 280px, 30vw"
-                      imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
+                    <div className="depth-photo hidden sm:col-span-4 sm:col-start-9 sm:block">
+                      <Photo
+                        image={photo}
+                        ratio="aspect-[16/10]"
+                        sizes="(min-width: 1024px) 280px, 30vw"
+                        imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
                   ) : (
                     <span className="hidden sm:col-span-4 sm:block" />
                   )}
@@ -186,7 +190,7 @@ export default async function HomePage() {
               title={<span id="work-title">Outcomes, not output.</span>}
               action={<ButtonLink href="/work" variant="arrow">All case studies</ButtonLink>}
             />
-            <div className="grid gap-12 md:grid-cols-3 md:gap-6">
+            <div className="stage grid gap-12 md:grid-cols-3 md:gap-8">
               {caseStudies.slice(0, 3).map((cs, i) => <CaseStudyCard key={cs.slug} index={i} cs={cs} industryTitle={industryTitle(cs.industry)} />)}
             </div>
           </div>
@@ -241,7 +245,7 @@ export default async function HomePage() {
             title={<span id="insights-title">Thinking from the front line.</span>}
             action={<ButtonLink href="/insights" variant="arrow">All insights</ButtonLink>}
           />
-          <div className="grid gap-12 md:grid-cols-3 md:gap-6">
+          <div className="stage grid gap-12 md:grid-cols-3 md:gap-8">
             {posts.slice(0, 3).map((p) => <PostCard key={p.slug} post={p} />)}
           </div>
         </section>
@@ -260,8 +264,10 @@ export default async function HomePage() {
               <li><Link href="/contact" prefetch={false} className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"><ArrowDownRight aria-hidden className="size-4" /> Detailed brief form</Link></li>
             </ul>
           </div>
-          <div className="bg-sand-50 p-6 text-ink-950 [--fg:var(--color-ink-950)] [--fg-muted:var(--color-slate-600)] [--line:rgb(15_23_20/0.12)] [--surface-raised:#fff] md:p-10 lg:col-span-7">
+          <div className="stage lg:col-span-7">
+          <div className="slab slab-soft bg-sand-50 p-6 text-ink-950 [--fg:var(--color-ink-950)] [--fg-muted:var(--color-slate-600)] [--line:rgb(15_23_20/0.12)] [--surface-raised:#fff] md:p-10">
             <LazyShortLeadForm />
+          </div>
           </div>
         </div>
       </section>
