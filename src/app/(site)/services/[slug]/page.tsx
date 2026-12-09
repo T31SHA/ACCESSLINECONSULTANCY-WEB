@@ -41,6 +41,7 @@ export default async function ServicePage({ params }: Props) {
         title={s.title}
         lede={s.short}
         image={serviceImages[s.slug]}
+        print
       >
         <div className="mt-10"><ButtonLink href={`/contact?service=${s.slug}`} size="lg" withArrow>Discuss your brief</ButtonLink></div>
       </PageHero>

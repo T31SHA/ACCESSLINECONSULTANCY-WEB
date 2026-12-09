@@ -70,6 +70,13 @@ export const images = {
   // Services: Creative & Multimedia
   "service-creative-multimedia": { src: "/images/services/service-creative-multimedia.webp", alt: "Cameraman filming a live event in Dar es Salaam", width: 2000, height: 1333,
     credit: { photographer: "Japhet Kweba", licence: "Pexels License", source: "https://www.pexels.com/photo/professional-cameraman-filming-event-in-tanzania-32926963/" } },
+  // Services: Business Development & Partnerships
+  "service-business-development": { src: "/images/services/service-business-development.webp", alt: "Colleagues planning a proposal, one at a laptop and one mapping the work on a flip chart", width: 2000, height: 3000,
+    credit: { photographer: "Agefis", licence: "Unsplash License", source: "https://unsplash.com/photos/qh-mar1Tzo8" },
+    crop: { src: "/images/services/service-business-development.4x3.webp", width: 2000, height: 1500 } },
+  // Services: Monitoring, Evaluation & Learning
+  "service-monitoring-evaluation-learning": { src: "/images/services/service-monitoring-evaluation-learning.webp", alt: "Monitoring dashboard showing click-through rate, quality score and cost per conversion", width: 2000, height: 1439,
+    credit: { photographer: "Stephen Dawson", licence: "Unsplash License", source: "https://unsplash.com/photos/qwtCeJ5cLYs" } },
   // Industries: Corporate
   "industry-corporate": { src: "/images/industries/industry-corporate.webp", alt: "Professionals in a business meeting in a bright modern office", width: 2000, height: 1333,
     credit: { photographer: "Ninthgrid", licence: "Pexels License", source: "https://www.pexels.com/photo/business-meeting-in-lagos-office-setting-30688596/" } },
@@ -126,6 +133,8 @@ export const serviceImages: Partial<Record<string, SiteImage>> = {
   "research-market-intelligence": images["service-research-market-intelligence"],
   events: images["service-events-experiential"],
   "creative-multimedia": images["service-creative-multimedia"],
+  "monitoring-evaluation-learning": images["service-monitoring-evaluation-learning"],
+  "business-development": images["service-business-development"],
 };
 
 /** Industry slug → photo. */

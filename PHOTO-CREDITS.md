@@ -18,6 +18,8 @@ All photos are free for commercial use under the Pexels or Unsplash licence. Gra
 | service-research-market-intelligence | `/images/services/service-research-market-intelligence.webp` | fauxels | Pexels License | https://www.pexels.com/photo/3184635 |
 | service-events-experiential | `/images/services/service-events-experiential.webp` | Ufoma Ojo | Unsplash License | https://unsplash.com/photos/JB1C6JbJkCQ |
 | service-creative-multimedia | `/images/services/service-creative-multimedia.webp` | Japhet Kweba | Pexels License | https://www.pexels.com/photo/professional-cameraman-filming-event-in-tanzania-32926963/ |
+| service-business-development | `/images/services/service-business-development.webp` | Agefis | Unsplash License | https://unsplash.com/photos/qh-mar1Tzo8 |
+| service-monitoring-evaluation-learning | `/images/services/service-monitoring-evaluation-learning.webp` | Stephen Dawson | Unsplash License | https://unsplash.com/photos/qwtCeJ5cLYs |
 | industry-corporate | `/images/industries/industry-corporate.webp` | Ninthgrid | Pexels License | https://www.pexels.com/photo/business-meeting-in-lagos-office-setting-30688596/ |
 | industry-ngos-development | `/images/industries/industry-ngos-development.webp` | \u015eeyhmus Kino | Pexels License | https://www.pexels.com/photo/community-gathering-in-rural-african-village-30564957/ |
 | industry-public-sector | `/images/industries/industry-public-sector.webp` | ARISTIDE OUEDRAOGO | Pexels License | https://www.pexels.com/photo/african-classroom-training-session-with-uniformed-students-31820972/ |
