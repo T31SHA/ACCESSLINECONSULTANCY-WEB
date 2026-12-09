@@ -26,7 +26,7 @@ export function PageHero({ crumbs, overline, title, lede, children, image }: {
         <div className="max-w-[72ch]">
           <Breadcrumbs items={crumbs} />
           {overline && <Overline className="mb-6">{overline}</Overline>}
-          <h1 className="max-w-[18ch] text-h1 text-sand-50">{title}</h1>
+          <h1 className="type-depth max-w-[18ch] text-h1 text-sand-50">{title}</h1>
           {lede && <p className="mt-8 max-w-[60ch] text-lg text-mint-200 md:text-xl">{lede}</p>}
           {children}
         </div>

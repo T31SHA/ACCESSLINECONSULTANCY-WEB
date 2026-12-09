@@ -27,7 +27,7 @@ export function StatCounter({ value, suffix = "", label }: { value: number; suff
   }, [value]);
   return (
     <div ref={ref} className="border-t border-[var(--line)] pt-6">
-      <p className="font-display text-display font-normal tabular-nums [font-variant-numeric:lining-nums_tabular-nums]">
+      <p className="figure-depth font-display text-display font-normal tabular-nums [font-variant-numeric:lining-nums_tabular-nums]">
         <span aria-hidden>{n}{suffix}</span>
         <span className="sr-only">{value}{suffix}</span>
       </p>
