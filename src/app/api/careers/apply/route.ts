@@ -12,6 +12,9 @@ const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v : undef
 
 /** Job application (multipart/form-data) → email to LEADS_INBOX with the CV attached (optional). No database. */
 export async function POST(req: NextRequest) {
+  const origin = req.headers.get("origin") ?? req.headers.get("referer");
+  if (origin) { try { const actual = new URL(origin).origin; const expected = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin : req.nextUrl.origin; if (actual !== expected && actual !== req.nextUrl.origin && !(process.env.NODE_ENV !== "production" && actual === "http://localhost:3000")) return NextResponse.json({ error: "Invalid request." }, { status: 403 }); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 403 }); } }
+  if (Number(req.headers.get("content-length") ?? 0) > CV_MAX_BYTES + 32_768) return NextResponse.json({ error: "CV must be 5MB or smaller." }, { status: 413 });
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? null;
   if (!(await rateLimit(`apply:${ip ?? "anon"}`)).success) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
 
@@ -39,8 +42,9 @@ export async function POST(req: NextRequest) {
   const attachments: Attachment[] = [];
   if (cv instanceof File && cv.size > 0) {
     if (!(cv.type in CV_TYPES)) return NextResponse.json({ error: "CV must be a PDF or DOCX file." }, { status: 422 });
-    if (cv.size > CV_MAX_BYTES) return NextResponse.json({ error: "CV must be 5MB or smaller." }, { status: 422 });
     const ext = CV_TYPES[cv.type as keyof typeof CV_TYPES];
+    if (!cv.name.toLowerCase().endsWith(`.${ext}`)) return NextResponse.json({ error: "CV extension does not match its file type." }, { status: 422 });
+    if (cv.size > CV_MAX_BYTES) return NextResponse.json({ error: "CV must be 5MB or smaller." }, { status: 422 });
     const safeName = d.fullName.replace(/[^\w-]+/g, "-").slice(0, 60) || "applicant";
     attachments.push({ filename: `CV-${safeName}.${ext}`, content: Buffer.from(await cv.arrayBuffer()), contentType: cv.type });
   }

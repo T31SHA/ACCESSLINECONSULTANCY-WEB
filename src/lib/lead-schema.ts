@@ -14,13 +14,13 @@ const phone = z
 
 /** Full multi-step lead (contact page). Steps validate subsets of this schema. */
 export const leadSchema = z.object({
-  serviceInterest: z.array(z.string()).min(1, "Choose at least one service"),
+  serviceInterest: z.array(z.string().trim().min(1).max(100)).min(1, "Choose at least one service").max(20),
   organisation: z.string().trim().min(2, "Enter your organisation").max(160),
-  industry: z.string().min(1, "Choose a sector"),
+  industry: z.string().trim().min(1, "Choose a sector").max(100),
   budgetBand: z.enum(budgetBands, { message: "Choose a budget range" }),
   timeline: z.enum(timelines, { message: "Choose a timeline" }),
   fullName: z.string().trim().min(2, "Enter your full name").max(120),
-  email: z.email("Enter a valid email address").max(254),
+  email: z.email("Enter a valid email address").trim().max(254),
   phone: phone.optional().or(z.literal("")),
   role: z.string().trim().max(120).optional(),
   message: z.string().trim().max(4000).optional(),
@@ -43,14 +43,14 @@ export const leadPayloadSchema = z.object({
   data: z.unknown(),
   meta: z
     .object({
-      sourcePage: z.string().max(300).optional(),
-      utmSource: z.string().max(120).optional(),
-      utmMedium: z.string().max(120).optional(),
-      utmCampaign: z.string().max(120).optional(),
-      referrer: z.string().max(500).optional(),
+      sourcePage: z.string().trim().max(300).optional(),
+      utmSource: z.string().trim().max(120).optional(),
+      utmMedium: z.string().trim().max(120).optional(),
+      utmCampaign: z.string().trim().max(120).optional(),
+      referrer: z.string().trim().max(500).optional(),
     })
     .default({}),
-  turnstileToken: z.string().optional(),
+  turnstileToken: z.string().max(4096).optional(),
   /** honeypot: any value marks the submission as a bot (handled in the route) */
   website: z.string().max(500).optional(),
 });

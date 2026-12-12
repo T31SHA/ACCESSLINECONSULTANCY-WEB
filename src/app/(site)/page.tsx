@@ -20,6 +20,9 @@ import { getCaseStudies, getClientLogos, getIndustries, getPosts, getServices, g
 import { images, serviceImages } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { HeroScene3D } from "@/components/motion/hero-scene-3d";
+import { RevealText } from "@/components/motion/reveal-text";
+import { PopImage } from "@/components/motion/pop-image";
 
 export const metadata: Metadata = pageMetadata({
   title: "PR & Brand Strategy Agency in Nairobi",
@@ -54,6 +57,7 @@ export default async function HomePage() {
           sizes="100vw"
         />
         <PhotoScrim className="-z-10" />
+        <HeroScene3D />
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-40" />
         <div className="container-site relative flex min-h-[calc(100svh-4rem)] flex-col justify-between gap-8 py-6 md:min-h-[calc(100svh-4.5rem)] md:py-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -132,7 +136,7 @@ export default async function HomePage() {
       <section className={cn("section container-site", stats.length > 0 && "pt-0")} aria-labelledby="services-title">
         <SectionHeading
           overline="What we do"
-          title={<span id="services-title">{services.length} disciplines. One clear narrative.</span>}
+          title={<RevealText id="services-title">{`${services.length} disciplines. One clear narrative.`}</RevealText>}
           action={<ButtonLink href="/services" variant="arrow">All services</ButtonLink>}
         />
         <ul className="border-t border-[var(--line)]">
@@ -152,12 +156,12 @@ export default async function HomePage() {
                   </span>
                   {photo ? (
                     <div className="depth-photo hidden sm:col-span-4 sm:col-start-9 sm:block">
-                      <Photo
+                      <PopImage><Photo
                         image={photo}
                         ratio="aspect-[16/10]"
                         sizes="(min-width: 1024px) 280px, 30vw"
                         imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
+                      /></PopImage>
                     </div>
                   ) : (
                     <span className="hidden sm:col-span-4 sm:block" />
@@ -169,7 +173,7 @@ export default async function HomePage() {
         </ul>
         <div className="theme-forest grain relative isolate mt-8 flex flex-col justify-between gap-8 overflow-hidden bg-[var(--surface)] p-6 text-[var(--fg)] md:flex-row md:items-end md:p-10">
           <div aria-hidden className="topo pointer-events-none absolute inset-0 -z-10 text-sand-50 opacity-[0.06]" />
-          <div>
+              <div>
             <Overline className="mb-5">One senior team</Overline>
             <p className="max-w-[18ch] font-display text-[clamp(1.75rem,1.2rem+1.4vw,2.75rem)] leading-[1.02] tracking-[-0.03em]">Not sure which discipline? <em className="text-accent-400">Bring us the outcome.</em></p>
             <p className="mt-4 max-w-[46ch] text-[var(--fg-muted)]">We integrate PR, research and behaviour change around a single objective, then staff it with the people who will actually do the work.</p>
@@ -187,7 +191,7 @@ export default async function HomePage() {
           <div className="container-site">
             <SectionHeading
               overline="Selected work"
-              title={<span id="work-title">Outcomes, not output.</span>}
+              title={<RevealText id="work-title">Outcomes, not output.</RevealText>}
               action={<ButtonLink href="/work" variant="arrow">All case studies</ButtonLink>}
             />
             <div className="stage grid gap-12 md:grid-cols-3 md:gap-8">
@@ -201,7 +205,7 @@ export default async function HomePage() {
       {/* Dark band when there are no case studies, so light and dark sections still alternate. */}
       <section className={cn("section", !caseStudies.length && "theme-dark bg-[var(--surface)] text-[var(--fg)]")} aria-labelledby="approach-title">
         <div className="container-site">
-          <SectionHeading overline="How we work" title={<span id="approach-title">Four steps from noise to narrative.</span>} />
+          <SectionHeading overline="How we work" title={<RevealText id="approach-title">Four steps from noise to narrative.</RevealText>} />
           <ol className="grid border-t border-[var(--line)] md:grid-cols-2 lg:grid-cols-4">
             {approach.map((a) => (
               <li key={a.n} data-reveal className="flex flex-col border-b border-[var(--line)] py-8 md:border-r md:px-6 md:first:pl-0 lg:[&:nth-child(2)]:border-r lg:[&:nth-child(4)]:border-r-0">
@@ -220,7 +224,7 @@ export default async function HomePage() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Overline className="mb-5">Industries</Overline>
-              <h2 id="industries-title" className="text-h2">Fluent in your sector.</h2>
+              <h2 className="text-h2"><RevealText id="industries-title">Fluent in your sector.</RevealText></h2>
               <p className="mt-6 text-[var(--fg-muted)]">{industries.length} sectors, each with its own regulators, audiences and unwritten rules. We know them.</p>
             </div>
           </div>
@@ -242,7 +246,7 @@ export default async function HomePage() {
         <section className="section container-site border-t border-[var(--line)]" aria-labelledby="insights-title">
           <SectionHeading
             overline="Insights"
-            title={<span id="insights-title">Thinking from the front line.</span>}
+            title={<RevealText id="insights-title">Thinking from the front line.</RevealText>}
             action={<ButtonLink href="/insights" variant="arrow">All insights</ButtonLink>}
           />
           <div className="stage grid gap-12 md:grid-cols-3 md:gap-8">
@@ -253,11 +257,11 @@ export default async function HomePage() {
 
       {/* ─── CTA + short form ─── */}
       <section className="theme-forest on-photo grain relative isolate overflow-hidden bg-forest-900" aria-labelledby="cta-title">
-        <Photo image={images["home-cta-nairobi-cbd-night"]} sizes="100vw" ratio="" quality={50} className="absolute inset-0 -z-10" />
+        <PopImage className="absolute inset-0 -z-10"><Photo image={images["home-cta-nairobi-cbd-night"]} sizes="100vw" ratio="" quality={50} className="absolute inset-0" /></PopImage>
         <PhotoScrim className="-z-10" />
         <div className="section container-site relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="cta-title" className="text-display">Let&apos;s talk.</h2>
+            <h2 className="text-display"><RevealText id="cta-title">Let&apos;s talk.</RevealText></h2>
             <p className="mt-6 max-w-[40ch] text-lg text-[var(--fg-muted)]">A senior reply, not an account-exec relay.</p>
             <ul className="mt-10 space-y-3">
               <li><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"><ArrowDownRight aria-hidden className="size-4" /> {site.email}</a></li>

@@ -9,7 +9,10 @@ export async function verifyTurnstile(token: string | undefined, ip?: string | n
   body.append("secret", secret);
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  const json = (await res.json()) as { success: boolean };
-  return json.success;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body, signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return process.env.NODE_ENV !== "production";
+    const json = (await res.json()) as { success?: boolean };
+    return json.success === true;
+  } catch { return process.env.NODE_ENV !== "production"; }
 }

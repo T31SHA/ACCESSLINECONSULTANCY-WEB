@@ -35,6 +35,7 @@ export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const show = (v: unknown) => (Array.isArray(v) ? v.join(", ") : v instanceof Date ? v.toISOString() : String(v));
+export const cleanHeader = (value: string) => value.replace(/[\r\n\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 300);
 
 /** Renders every non-empty field as an HTML table + plain-text fallback. */
 export function renderFields(title: string, fields: Record<string, unknown>) {
@@ -64,6 +65,7 @@ async function smtpTransport() {
 
 /** Sends one email. Returns true on success; never throws. */
 export async function sendMail(m: Mail): Promise<boolean> {
+  m = { ...m, subject: cleanHeader(m.subject), replyTo: m.replyTo ? cleanHeader(m.replyTo) : undefined };
   const transport = emailTransport();
   try {
     if (transport === "dry-run") {
@@ -92,7 +94,7 @@ export async function sendMail(m: Mail): Promise<boolean> {
 /** Notification to the team inbox; reply-to is the submitter so "Reply" goes straight to them. */
 export async function notifyInbox(subject: string, title: string, fields: Record<string, unknown>, replyTo?: string, attachments?: Attachment[]) {
   const body = renderFields(title, fields);
-  return sendMail({ to: leadsInbox(), subject, ...body, replyTo, attachments });
+  return sendMail({ to: leadsInbox(), subject: cleanHeader(subject), ...body, replyTo: replyTo ? cleanHeader(replyTo) : undefined, attachments });
 }
 
 /** Courtesy auto-reply to the person who submitted a brief (best effort). */
@@ -103,7 +105,7 @@ export async function sendLeadAutoReply(to: string, name: string): Promise<boole
     to,
     replyTo: leadsInbox(),
     subject: "We've got your brief. Let's talk",
-    text: `Hi ${name.split(" ")[0] ?? name},\n\nThanks for reaching out to ${site.name}. A senior consultant will review your brief and reply personally.\n\nThe team at ${site.name}`,
+    text: `Hi ${cleanHeader(name.split(" ")[0] ?? name)},\n\nThanks for reaching out to ${site.name}. A senior consultant will review your brief and reply personally.\n\nThe team at ${site.name}`,
     html: `<div style="font-family:sans-serif;font-size:16px;line-height:1.6;color:#383E4E;max-width:560px">
 <p>Hi ${first},</p>
 <p>Thanks for reaching out to ${site.name}. A senior consultant will review your brief and reply personally.</p>

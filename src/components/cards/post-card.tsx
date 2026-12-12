@@ -5,6 +5,7 @@ import { MediaFrame } from "@/components/ui/media-frame";
 import { Photo } from "@/components/ui/photo";
 import { postImageFor } from "@/lib/images";
 import { formatDate } from "@/lib/utils";
+import { PopImage } from "@/components/motion/pop-image";
 
 export function PostCard({ post, large }: { post: Post; large?: boolean }) {
   const ratio = large ? "aspect-[16/10]" : "aspect-[3/2]";
@@ -13,11 +14,11 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
   return (
     <article data-reveal className="depth-card group relative flex flex-col">
       <div className="overflow-clip rounded-lg border border-[var(--line)] transition-[border-color,box-shadow] duration-300 group-hover:border-accent-400/50 group-hover:shadow-hover">
-        {post.image ? (
+        <PopImage>{post.image ? (
           <MediaFrame src={post.image} alt={post.imageAlt} ratio={ratio} sizes={sizes} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
         ) : (
           <Photo image={postImageFor(post.category)} ratio={ratio} sizes={sizes} imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-        )}
+        )}</PopImage>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <span className="readout rounded-pill border border-[var(--line)] px-2.5 py-1 text-[var(--fg)]">{post.category}</span>
