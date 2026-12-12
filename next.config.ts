@@ -13,6 +13,7 @@ const csp = [
   "connect-src 'self' https://plausible.io https://challenges.cloudflare.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io",
   "frame-src https://challenges.cloudflare.com https://www.google.com https://cal.com",
   "form-action 'self'",
+  // Next hydration and Sanity's embedded Studio require inline styles; scripts stay scoped.
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",
@@ -39,6 +40,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "X-Frame-Options", value: "DENY" },
 ];
 
@@ -58,7 +60,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       // Later entries override earlier ones for the same key.
-      { source: "/studio/:path*", headers: [{ key: "Content-Security-Policy", value: studioCsp }] },
+      { source: "/studio/:path*", headers: [{ key: "Content-Security-Policy", value: studioCsp }, { key: "X-Frame-Options", value: "SAMEORIGIN" }] },
     ];
   },
 };

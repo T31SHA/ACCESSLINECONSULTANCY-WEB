@@ -150,6 +150,27 @@
   }
 }
 
+.scroll-progress { position: fixed; z-index: 100; inset: 0 auto auto 0; width: 100%; height: 2px; background: var(--color-accent-400); pointer-events: none; transform: scaleX(0); transform-origin: 0 50%; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation-name: scroll-progress; animation-timing-function: linear; animation-duration: auto; animation-fill-mode: both; animation-timeline: scroll(root); }
+}
+.scroll-progress.is-js { animation: none; transform: none; width: var(--scroll-progress, 0%); }
+@keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-scene { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.reveal-word { display: inline-block; white-space: pre; }
+.reveal-word:not(:last-child)::after { content: " "; white-space: pre; }
+.js .reveal-text.motion-ready .reveal-word { animation: reveal-word 760ms var(--ease-out-expo) both; animation-delay: calc(var(--word-index, 0) * 55ms); }
+@keyframes reveal-word { from { opacity: 0; transform: translate3d(0, 0.65em, 0) rotateX(-35deg); } to { opacity: 1; transform: none; } }
+.pop-image { perspective: 1100px; transform-style: preserve-3d; }
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .pop-image { animation: pop-in linear both, pop-out linear both; animation-timeline: view(), view(); animation-range: entry 0% entry 42%, exit 8% exit 72%; }
+}
+@keyframes pop-in { from { opacity: .55; transform: perspective(1100px) rotateX(11deg) scale(.94) translateY(22px) translateZ(-24px); } to { opacity: 1; transform: perspective(1100px) rotateX(0) scale(1) translateY(0) translateZ(0); } }
+@keyframes pop-out { to { opacity: .55; transform: perspective(1100px) rotateX(-5deg) scale(.97) translateY(-12px) translateZ(-10px); } }
+.js .pop-image.motion-observed:not(.is-in-view) { opacity: .62; transform: perspective(1100px) rotateX(9deg) scale(.96) translateY(18px) translateZ(-12px); transition: opacity 700ms var(--ease-out-expo), transform 700ms var(--ease-out-expo); }
+.js .pop-image.is-in-view { opacity: 1; transform: perspective(1100px) rotateX(0) scale(1) translateY(0); }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+
 @layer components {
   .container-site {
     width: 100%;
@@ -391,6 +412,7 @@
   .js [data-reveal] { opacity: 1; transform: none; }
   .scroll-photo,
   .scroll-photo-exit { animation: none !important; }
+  .reveal-word, .pop-image { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }

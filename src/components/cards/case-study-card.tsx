@@ -4,6 +4,7 @@ import type { CaseStudy } from "@/content/types";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { Photo } from "@/components/ui/photo";
 import { caseStudyImages } from "@/lib/images";
+import { PopImage } from "@/components/motion/pop-image";
 
 // Card has p-4 + border, so the image is ~34px narrower than the column.
 const SIZES = "(min-width: 1320px) 390px, (min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw";
@@ -20,9 +21,13 @@ export function CaseStudyCard({ cs, industryTitle }: { cs: CaseStudy; industryTi
     >
       <div className="relative overflow-clip rounded-md">
         {photo ? (
+          <PopImage>
           <Photo image={photo} ratio="aspect-[4/3]" sizes={SIZES} className="rounded-md" imgClassName={zoom} />
+          </PopImage>
         ) : (
+          <PopImage>
           <MediaFrame src={cs.image} alt={cs.imageAlt} ratio="aspect-[4/3]" sizes={SIZES} className={zoom} />
+          </PopImage>
         )}
         {metric && (
           <div className="absolute bottom-3 left-3 rounded-md bg-sand-50/95 px-4 py-3 text-ink-950 shadow-hover backdrop-blur-md">

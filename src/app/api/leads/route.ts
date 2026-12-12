@@ -22,6 +22,8 @@ function score(d: { budgetBand?: string; timeline?: string; serviceInterest?: st
 
 /** Contact, lead and "Start a project" forms → email to LEADS_INBOX (reply-to = submitter). No database. */
 export async function POST(req: NextRequest) {
+  if (req.headers.get("content-length") && Number(req.headers.get("content-length")) > 32_768) return NextResponse.json({ error: "Invalid request." }, { status: 413 });
+  if (!sameOrigin(req)) return NextResponse.json({ error: "Invalid request." }, { status: 403 });
   const clientIp = ip(req);
   const rl = await rateLimit(`lead:${clientIp ?? "anon"}`);
   if (!rl.success) return NextResponse.json({ error: "Too many submissions. Please try again shortly." }, { status: 429 });
@@ -80,4 +82,14 @@ export async function POST(req: NextRequest) {
 
   await sendLeadAutoReply(d.email, d.fullName).catch(() => false);
   return NextResponse.json({ ok: true });
+}
+
+function sameOrigin(req: NextRequest) {
+  const source = req.headers.get("origin") ?? req.headers.get("referer");
+  if (!source) return true; // server-to-server API clients and existing webhook-style tests
+  try {
+    const actual = new URL(source).origin;
+    const allowed = [process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV !== "production" ? "http://localhost:3000" : undefined].filter(Boolean).map((url) => new URL(url!).origin);
+    return allowed.includes(actual) || actual === req.nextUrl.origin;
+  } catch { return false; }
 }
