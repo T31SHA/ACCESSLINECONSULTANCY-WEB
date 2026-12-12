@@ -39,6 +39,7 @@ export function PageHero({ crumbs, overline, title, lede, children, image, print
           <div className="depth-print mx-auto w-full max-w-[440px] lg:col-span-5 lg:max-w-none">
             <Photo
               image={image}
+              hero
               uncropped
               ratio={portrait ? "aspect-[3/4]" : "aspect-[4/3]"}
               sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 90vw"

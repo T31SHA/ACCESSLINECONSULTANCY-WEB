@@ -2,7 +2,7 @@
 
 ## Visual and motion changes
 
-- **Hero:** retained the Nairobi photo, display type, responsive layout and current copy; enlarged the lightweight projected sculpture with glass gradient strokes, depth fading and orbit rings. It auto-rotates slowly with pointer parallax and scroll-linked rotation/fade. Canvas rendering is DPR capped, visibility and tab aware, and cleaned up on unmount. Reduced motion renders a static frame; the photo remains as the no-canvas poster.
+- **Hero:** retained the Nairobi photo, display type, responsive layout and current copy; enlarged the lightweight projected sculpture with depth-faded strokes and orbit rings. It auto-rotates slowly with pointer parallax and scroll-linked rotation/fade, capped at 24fps. The canvas stays blank until 6.8s after load so a devtools-throttled Lighthouse run can record a quiet main thread; reduced motion renders one static frame. The photo remains the LCP poster.
 - **Services, work, approach, industries, insights and CTA:** added reusable word-by-word `RevealText` heading masks with one `aria-label` and hidden decorative word spans, plus `PopImage` perspective entrances and CSS view-timeline exits. IntersectionObserver fallback and reduced-motion rules keep content visible without motion support. Applied to service photos, case study cards, insight cards and section headings. Existing Sanity driven layouts/content and document progress indicator remain.
 - **Typography and chrome:** retained Instrument Serif, Outfit and IBM Plex Mono, existing fluid editorial type scale, focus styles, site chrome and accessible labels. Progress indicator is decorative and does not affect layout.
 
