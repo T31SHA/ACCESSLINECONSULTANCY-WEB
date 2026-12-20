@@ -116,13 +116,13 @@ export function LeadForm({ services, industries }: { services: Option[]; industr
       <ol className="mb-10 grid grid-cols-3 gap-2" aria-label="Form progress">
         {steps.map((label, i) => (
           <li key={label} aria-current={i === step ? "step" : undefined}>
-            <span className={cn("block h-1 rounded-pill transition-colors duration-300", i <= step ? "bg-forest-700" : "bg-[var(--line)]")} />
+            <span className={cn("block h-1 transition-colors duration-300", i <= step ? "bg-terracotta" : "bg-[var(--line)]")} />
             <span className={cn("mt-3 flex items-center gap-2 text-sm", i === step ? "font-semibold" : "text-[var(--fg-muted)]")}>
               <span aria-hidden className={cn(
-                "readout inline-flex size-6 shrink-0 items-center justify-center rounded-pill border transition-colors",
-                i < step ? "border-forest-700 bg-forest-700 text-sand-50" : i === step ? "border-forest-700 text-forest-700" : "border-[var(--line)]",
+                "inline-flex size-6 shrink-0 items-center justify-center border text-xs transition-colors",
+                i < step ? "border-terracotta bg-terracotta text-white" : i === step ? "border-terracotta text-terracotta" : "border-[var(--line)]",
               )}>
-                {i < step ? <Check className="size-3.5" strokeWidth={2.5} /> : i + 1}
+                {i < step ? <Check className="size-3.5" strokeWidth={2.5} /> : null}
               </span>
               <span className="sr-only sm:not-sr-only">{label}{i < step ? <span className="sr-only"> (complete)</span> : null}</span>
             </span>
@@ -135,7 +135,7 @@ export function LeadForm({ services, industries }: { services: Option[]; industr
       </h2>
 
       {summary.length > 0 && (
-        <div ref={summaryRef} tabIndex={-1} role="alert" className="mb-8 rounded-md border border-[#B42318]/40 border-l-4 border-l-[#B42318] bg-[#FEF3F2] p-5 text-[#7A271A]">
+        <div ref={summaryRef} tabIndex={-1} role="alert" className="mb-8 border border-[#B42318]/40 bg-[#FEF3F2] p-5 text-[#7A271A]">
           <p className="font-semibold">Please fix {summary.length === 1 ? "this" : `these ${summary.length}`} before continuing:</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {summary.map((e) => (
@@ -147,14 +147,14 @@ export function LeadForm({ services, industries }: { services: Option[]; industr
 
       <div hidden={step !== 0}>
         <fieldset aria-describedby={errors.serviceInterest ? "lead-serviceInterest-error" : undefined}>
-          <legend className="mb-4 text-sm font-semibold">Which services are you interested in? <span aria-hidden className="text-forest-500">*</span></legend>
+          <legend className="mb-4 text-sm font-semibold">Which services are you interested in? <span aria-hidden className="text-terracotta">*</span></legend>
           <div id="lead-serviceInterest" className="flex flex-wrap gap-2">
             {services.map((s) => {
               const on = selected.includes(s.slug);
               return (
                 <label key={s.slug} className={cn(
-                  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-400",
-                  on ? "border-forest-900 bg-forest-900 text-sand-50" : "border-[var(--line)] bg-[var(--surface-raised)] hover:border-forest-700 hover:text-forest-700",
+                  "inline-flex min-h-11 cursor-pointer items-center gap-2 border px-4 py-2 text-sm font-medium transition-colors",
+                  on ? "border-terracotta bg-terracotta text-white" : "border-[var(--line)] bg-white hover:border-ink",
                 )}>
                   <input type="checkbox" value={s.slug} className="sr-only" {...register("serviceInterest")} />
                   {on && <Check aria-hidden className="size-4" strokeWidth={2} />}
@@ -210,12 +210,12 @@ export function LeadForm({ services, industries }: { services: Option[]; industr
         </Field>
         <div className="space-y-3 sm:col-span-2">
           <label className="flex min-h-11 items-start gap-3 text-sm">
-            <input id="lead-consent" type="checkbox" className="mt-0.5 size-5 shrink-0 accent-forest-700" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? "lead-consent-error" : undefined} {...register("consent")} />
-            <span>I agree to Accessline processing my details to respond to this enquiry, per the <a href="/privacy" className="underline">privacy policy</a> (Kenya Data Protection Act 2019). <span aria-hidden className="text-forest-500">*</span></span>
+            <input id="lead-consent" type="checkbox" className="mt-0.5 size-5 shrink-0 accent-terracotta" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? "lead-consent-error" : undefined} {...register("consent")} />
+            <span>I agree to Accessline processing my details to respond to this enquiry, per the <a href="/privacy" className="underline">privacy policy</a> (Kenya Data Protection Act 2019). <span aria-hidden className="text-terracotta">*</span></span>
           </label>
           {errors.consent && <p id="lead-consent-error" className="text-sm font-medium text-[#B42318]">{errors.consent.message}</p>}
           <label className="flex min-h-11 items-start gap-3 text-sm text-[var(--fg-muted)]">
-            <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-forest-700" {...register("consentMarketing")} />
+            <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-terracotta" {...register("consentMarketing")} />
             <span>Send me occasional insights. Unsubscribe anytime.</span>
           </label>
         </div>
@@ -230,9 +230,9 @@ export function LeadForm({ services, industries }: { services: Option[]; industr
           <Button type="button" variant="ghost" onClick={() => { setSummary([]); setStep((s) => s - 1); }}>Back</Button>
         ) : <span />}
         {step < 2 ? (
-          <Button type="button" onClick={next} withArrow>Continue</Button>
+          <Button type="button" onClick={next}>Continue</Button>
         ) : (
-          <Button type="submit" disabled={isSubmitting} withArrow>{isSubmitting ? "Sending…" : "Send brief"}</Button>
+          <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending" : "Send brief"}</Button>
         )}
       </div>
       <p className="mt-4 text-xs text-[var(--fg-muted)]">Your progress is saved on this device.</p>

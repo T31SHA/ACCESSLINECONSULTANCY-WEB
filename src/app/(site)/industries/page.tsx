@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { PageHero } from "@/components/blocks/page-hero";
-import { IndustryCard } from "@/components/cards/industry-card";
-import { images } from "@/lib/images";
 import { getIndustries } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,15 +17,22 @@ export default async function IndustriesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Industries", path: "/industries" }]}
-        overline="Industries"
-        title="Sector fluency, from boardroom to county."
-        lede="Every sector has its own regulators, audiences and unwritten rules. We know them."
-        image={images["industries-hero-nairobi-cityscape"]}
+        title="Fluent across eleven sectors of enterprise and public life."
+        lede="Every sector has its own regulators, audiences and unwritten rules. Our strategists know them."
       />
-      <section className="container-site pb-[var(--section-y)]">
-        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-14 md:grid-cols-3">
-          {industries.map((ind, i) => <IndustryCard key={ind.slug} industry={ind} index={i} />)}
-        </ul>
+      <section className="bg-paper">
+        <div className="container-site band">
+          <div className="grid border-t border-[var(--line)] md:grid-cols-2 lg:grid-cols-3 lg:gap-x-12">
+            {industries.map((ind) => (
+              <article key={ind.slug} className="border-b border-[var(--line)] py-7">
+                <h2 className="text-xl font-semibold">
+                  <Link href={`/industries/${ind.slug}`} className="hover:underline hover:underline-offset-4">{ind.title}</Link>
+                </h2>
+                <p className="mt-2.5 text-sm leading-[1.62] text-ink-muted">{ind.short}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
       <CtaBand />
     </>

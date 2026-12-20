@@ -1,9 +1,9 @@
 import "server-only";
 
-/** Verifies a Cloudflare Turnstile token. Skips (returns true) when no secret is configured. */
+/** Verifies a Cloudflare Turnstile token. Production fails closed when the secret is unset. */
 export async function verifyTurnstile(token: string | undefined, ip?: string | null) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
+  if (!secret) return process.env.NODE_ENV !== "production" || (process.env.EMAIL_DRY_RUN === "1" && process.env.ALLOW_EMAIL_DRY_RUN === "1");
   if (!token) return false;
   const body = new FormData();
   body.append("secret", secret);
@@ -14,5 +14,7 @@ export async function verifyTurnstile(token: string | undefined, ip?: string | n
     if (!res.ok) return process.env.NODE_ENV !== "production";
     const json = (await res.json()) as { success?: boolean };
     return json.success === true;
-  } catch { return process.env.NODE_ENV !== "production"; }
+  } catch {
+    return process.env.NODE_ENV !== "production";
+  }
 }

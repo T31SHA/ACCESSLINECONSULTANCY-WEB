@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { PageHero } from "@/components/blocks/page-hero";
-import { PostCard } from "@/components/cards/post-card";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getPost, getPosts, getTeam } from "@/lib/content";
 import { articleSchema } from "@/lib/schema";
@@ -11,7 +11,6 @@ import { formatDate } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// CMS can add slugs after deploy: render unknown params on demand (notFound() guards bad slugs).
 export const dynamicParams = true;
 export const generateStaticParams = async () => (await getPosts()).map((p) => ({ slug: p.slug }));
 
@@ -35,22 +34,21 @@ export default async function PostPage({ params }: Props) {
       <JsonLd data={articleSchema(p, author)} />
       <PageHero
         crumbs={[{ name: "Insights", path: "/insights" }, { name: p.title, path: `/insights/${p.slug}` }]}
-        overline={p.category}
         title={p.title}
         lede={p.excerpt}
       >
-        <p className="mt-8 text-sm text-[var(--fg-muted)]">
-          {author && <><span className="font-semibold text-[var(--fg)]">{author.name}</span> · </>}
-          <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.readingMinutes} min read
+        <p className="mt-8 text-sm text-ink-on-dark-muted">
+          {author && <><span className="font-semibold text-ink-on-dark">{author.name}</span>, </>}
+          <time dateTime={p.date}>{formatDate(p.date)}</time>, {p.readingMinutes} min read
         </p>
       </PageHero>
-      <div className="container-site grid gap-12 pb-[var(--section-y)] lg:grid-cols-12">
+      <div className="container-site grid gap-12 bg-paper py-16 lg:grid-cols-12">
         <aside className="lg:col-span-3">
           <nav aria-label="Table of contents" className="lg:sticky lg:top-28">
-            <p className="eyebrow mb-4 text-[var(--fg-muted)]">Contents</p>
+            <p className="mb-4 text-sm font-semibold text-ink-muted">Contents</p>
             <ol className="space-y-2 text-sm">
               {p.body.map((b) => (
-                <li key={b.heading}><a href={`#${anchor(b.heading)}`} className="text-[var(--fg-muted)] hover:text-[var(--fg)]">{b.heading}</a></li>
+                <li key={b.heading}><a href={`#${anchor(b.heading)}`} className="text-ink-muted hover:text-ink">{b.heading}</a></li>
               ))}
             </ol>
           </nav>
@@ -65,10 +63,15 @@ export default async function PostPage({ params }: Props) {
         </article>
       </div>
       {related.length > 0 && (
-        <section className="section container-site border-t border-[var(--line)]">
-          <h2 className="mb-12 text-h2">Related insights</h2>
-          <div className="grid gap-12 md:grid-cols-3 md:gap-6">
-            {related.map((r) => <PostCard key={r.slug} post={r} />)}
+        <section className="theme-limestone bg-limestone">
+          <div className="container-site band">
+            <h2 className="mb-8 text-h2">Related insights</h2>
+            {related.map((r) => (
+              <article key={r.slug} className="border-t border-[var(--line)] py-6">
+                <h3 className="text-xl"><Link href={`/insights/${r.slug}`} className="hover:underline">{r.title}</Link></h3>
+                <p className="mt-2 text-ink-muted">{r.excerpt}</p>
+              </article>
+            ))}
           </div>
         </section>
       )}

@@ -3,7 +3,7 @@ import { forwardRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "block w-full min-h-12 rounded-md border border-[var(--line)] bg-[var(--surface-raised)] px-4 py-3 text-base text-[var(--fg)] shadow-[inset_0_1px_2px_rgb(15_23_20/0.04)] placeholder:text-[var(--fg-muted)]/70 transition-[border-color,box-shadow] hover:border-[var(--fg-muted)] focus-visible:border-forest-500 focus-visible:shadow-[0_0_0_4px_rgb(13_104_59/0.14)] aria-[invalid=true]:border-[#B42318] aria-[invalid=true]:shadow-[0_0_0_3px_rgb(180_35_24/0.10)]";
+  "block w-full min-h-12 rounded-[2px] border border-[rgb(22_20_18_/_0.24)] bg-white px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 transition-[border-color] hover:border-ink-muted focus-visible:border-terracotta aria-[invalid=true]:border-[#B42318]";
 
 export function Field({ id, label, error, hint, required, children, className }: {
   id: string; label: string; error?: string; hint?: string; required?: boolean; children: ReactNode; className?: string;
@@ -11,7 +11,7 @@ export function Field({ id, label, error, hint, required, children, className }:
   return (
     <div className={cn("space-y-2", className)}>
       <label htmlFor={id} className="block text-sm font-semibold">
-        {label} {required ? <span aria-hidden className="text-forest-500">*</span> : <span className="font-normal text-[var(--fg-muted)]">(optional)</span>}
+        {label} {required ? <span aria-hidden className="text-terracotta">*</span> : <span className="font-normal text-[var(--fg-muted)]">(optional)</span>}
       </label>
       {hint && <p id={`${id}-hint`} className="text-sm text-[var(--fg-muted)]">{hint}</p>}
       {children}

@@ -4,13 +4,10 @@ import { emailConfigured, notifyInbox, sendLeadAutoReply } from "@/lib/server/em
 import { site } from "@/content/site";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
+import { clientIp, formProtectionReady, sameOrigin } from "@/lib/server/request-guard";
 
 export const runtime = "nodejs";
 
-const ip = (req: NextRequest) =>
-  req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
-
-/** Simple heuristic lead score (0–100), included in the email for triage. */
 function score(d: { budgetBand?: string; timeline?: string; serviceInterest?: string[]; phone?: string }) {
   let s = 10;
   s += { "5m_plus": 40, "2m_5m": 30, "500k_2m": 20, under_500k: 5, undecided: 5 }[d.budgetBand ?? ""] ?? 0;
@@ -20,12 +17,12 @@ function score(d: { budgetBand?: string; timeline?: string; serviceInterest?: st
   return Math.min(s, 100);
 }
 
-/** Contact, lead and "Start a project" forms → email to LEADS_INBOX (reply-to = submitter). No database. */
 export async function POST(req: NextRequest) {
+  if (!formProtectionReady()) return NextResponse.json({ error: "Form submissions are temporarily unavailable." }, { status: 503 });
   if (req.headers.get("content-length") && Number(req.headers.get("content-length")) > 32_768) return NextResponse.json({ error: "Invalid request." }, { status: 413 });
   if (!sameOrigin(req)) return NextResponse.json({ error: "Invalid request." }, { status: 403 });
-  const clientIp = ip(req);
-  const rl = await rateLimit(`lead:${clientIp ?? "anon"}`);
+  const ip = clientIp(req);
+  const rl = await rateLimit(`lead:${ip ?? "anon"}`);
   if (!rl.success) return NextResponse.json({ error: "Too many submissions. Please try again shortly." }, { status: 429 });
 
   const json = await req.json().catch(() => null);
@@ -33,10 +30,9 @@ export async function POST(req: NextRequest) {
   if (!payload.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   const { variant, data, meta, turnstileToken, website } = payload.data;
 
-  // Honeypot: pretend success so bots learn nothing.
   if (website) return NextResponse.json({ ok: true });
 
-  if (!(await verifyTurnstile(turnstileToken, clientIp))) {
+  if (!(await verifyTurnstile(turnstileToken, ip))) {
     return NextResponse.json({ error: "Verification failed. Please refresh and try again." }, { status: 400 });
   }
 
@@ -60,7 +56,6 @@ export async function POST(req: NextRequest) {
     Phone: d.phone,
     Organisation: d.organisation,
     Role: d.role,
-    Country: req.headers.get("cf-ipcountry") ?? req.headers.get("x-vercel-ip-country") ?? undefined,
     "Services of interest": d.serviceInterest,
     Industry: d.industry,
     Budget: d.budgetBand,
@@ -82,14 +77,4 @@ export async function POST(req: NextRequest) {
 
   await sendLeadAutoReply(d.email, d.fullName).catch(() => false);
   return NextResponse.json({ ok: true });
-}
-
-function sameOrigin(req: NextRequest) {
-  const source = req.headers.get("origin") ?? req.headers.get("referer");
-  if (!source) return true; // server-to-server API clients and existing webhook-style tests
-  try {
-    const actual = new URL(source).origin;
-    const allowed = [process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV !== "production" ? "http://localhost:3000" : undefined].filter(Boolean).map((url) => new URL(url!).origin);
-    return allowed.includes(actual) || actual === req.nextUrl.origin;
-  } catch { return false; }
 }

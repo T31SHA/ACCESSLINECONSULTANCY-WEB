@@ -41,7 +41,7 @@ export function Photo({ image, sizes, ratio = "aspect-[4/3]", className, imgClas
 }
 
 /**
- * Deep-forest (#092216) scrim for text over photos. ≥82% wherever text can sit
+ * Charcoal scrim for text over photos. High opacity wherever text can sit
  * (sand-50 on a worst-case white pixel ≥ 8.9:1); fades to 58% only on the text-free side at ≥1024px.
  */
 export function PhotoScrim({ side = "left", className }: { side?: "left" | "right"; className?: string }) {

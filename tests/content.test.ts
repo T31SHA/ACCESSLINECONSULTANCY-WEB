@@ -3,16 +3,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 
 describe("sample gating", () => {
-  it("shows sample content by default", async () => {
+  it("hides sample content by default", async () => {
     const c = await import("@/content");
     expect(c.caseStudies.length).toBeGreaterThan(0);
-    expect(c.stats.length).toBeGreaterThan(0);
+    expect(c.stats).toHaveLength(0);
+    expect(c.clientLogos).toHaveLength(0);
+    expect(c.team).toHaveLength(0);
   });
-  it("hides every sample entry when HIDE_SAMPLE_CONTENT=true, keeps real content", async () => {
-    vi.stubEnv("HIDE_SAMPLE_CONTENT", "true");
+  it("shows sample entries when SHOW_SAMPLE_CONTENT=true", async () => {
+    vi.stubEnv("SHOW_SAMPLE_CONTENT", "true");
     const c = await import("@/content");
-    for (const list of [c.caseStudies, c.testimonials, c.clientLogos, c.team, c.posts, c.jobs, c.stats]) expect(list).toHaveLength(0);
-    expect(c.sampleFacts).toBeUndefined();
+    expect(c.stats.length).toBeGreaterThan(0);
+    expect(c.clientLogos.length).toBeGreaterThan(0);
     expect(c.services).toHaveLength(10);
     expect(c.industries).toHaveLength(11);
   });

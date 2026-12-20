@@ -50,10 +50,10 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
                 </Dialog.Close>
                 <div className="max-w-[240px]"><Portrait m={open} sizes="240px" /></div>
                 <Dialog.Title className="mt-8 text-h3">{open.name}</Dialog.Title>
-                <p className="mt-2 text-[var(--fg-muted)]">{open.role} · {open.department}</p>
+                <p className="mt-2 text-[var(--fg-muted)]">{open.role}, {open.department}</p>
                 <Dialog.Description className="mt-6 leading-relaxed">{open.bio}</Dialog.Description>
                 {open.linkedin && (
-                  <a href={open.linkedin} target="_blank" rel="noopener" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline">
+                  <a href={open.linkedin} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline">
                     <LinkedInIcon className="size-4" /> LinkedIn<span className="sr-only"> profile of {open.name}</span>
                   </a>
                 )}

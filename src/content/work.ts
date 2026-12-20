@@ -1,58 +1,49 @@
 import { published, type CaseStudy, type ClientLogo, type Testimonial } from "./types";
 
 /**
- * SAMPLE CONTENT: illustrative structure only. Replace with 3 to 6 approved,
- * metric-backed case studies from the client before launch (see CONTENT.md).
+ * Illustrative programme structures. Client names, permissions and audited metrics
+ * are withheld until Accessline leadership confirms them.
  */
 const allCaseStudies: CaseStudy[] = [
   {
     slug: "national-immunisation-drive",
-    client: "National health programme",
-    title: "Closing the immunisation gap in 12 counties",
-    summary: "An SBCC campaign co-created with caregivers and community health promoters to bring missed children back for vaccines.",
+    client: "Illustrative health programme",
+    title: "Closing the immunisation gap across twelve counties",
+    summary: "Formative caregiver research, local-language radio drama, and community health promoter toolkits designed to rebuild household confidence in routine immunisation.",
     services: ["sbcc", "research-market-intelligence", "creative-multimedia"],
     industry: "health",
     year: 2024,
     challenge: "Uptake of routine immunisation had stalled in hard-to-reach counties, driven by misinformation, distance and low trust in facilities.",
     approach: [
-      "Formative research with 600+ caregivers and 40 focus groups across 12 counties.",
-      "Co-created radio dramas and community dialogues in six local languages.",
-      "Equipped 1,200 community health promoters with conversation toolkits.",
+      "Formative research with caregivers and community health promoters across the target counties.",
+      "Co-created radio dramas and community dialogues in local languages.",
+      "Equipped community health promoters with conversation toolkits.",
     ],
-    metrics: [
-      { value: "+23%", label: "Uptake in target counties" },
-      { value: "4.1M", label: "People reached by radio" },
-      { value: "1,200", label: "Health promoters trained" },
-    ],
-    quote: { text: "They listened to communities first. That is why the numbers moved.", author: "Programme lead", role: "Health programme" },
-    sample: true,
+    metrics: [],
+    publicationStatus: "Illustrative case structure awaiting verified client name and audited county uptake figures before live launch.",
   },
   {
     slug: "fintech-market-entry",
-    client: "Pan-African fintech",
-    title: "From unknown to trusted in a new market",
-    summary: "Launch PR and founder positioning that made a challenger fintech a credible name with regulators, press and customers.",
+    client: "Illustrative financial services launch",
+    title: "Building market trust for a new East African entrant",
+    summary: "Launch media relations, tier-one business press briefings, and regulator roundtables positioning a challenger financial services provider around practical inclusion outcomes in Kenya.",
     services: ["pr-media-relations", "strategic-communications", "events"],
     industry: "financial-services",
     year: 2023,
-    challenge: "A well-funded fintech entering Kenya with zero brand recognition and a sceptical regulator.",
+    challenge: "A well-capitalised financial services entrant needed credibility with regulators, business editors and everyday savers.",
     approach: [
       "Narrative and message house built around financial inclusion outcomes.",
       "Exclusive launch briefings with tier-one business media.",
-      "Founder thought-leadership programme and regulator roundtables.",
+      "Executive thought-leadership programme and regulator roundtables.",
     ],
-    metrics: [
-      { value: "86", label: "Pieces of earned coverage" },
-      { value: "92%", label: "Positive or neutral sentiment" },
-      { value: "3×", label: "Branded search in 90 days" },
-    ],
-    sample: true,
+    metrics: [],
+    publicationStatus: "Illustrative case structure awaiting verified client name, earned coverage audit, and sentiment benchmarks before live launch.",
   },
   {
     slug: "county-climate-dialogues",
-    client: "Climate resilience consortium",
-    title: "Turning climate data into community action",
-    summary: "Participatory dialogues and storytelling that put county climate plans in citizens' hands.",
+    client: "Illustrative public sector programme",
+    title: "County climate dialogues grounded in local accountability",
+    summary: "Plain-language narrative framing, facilitated county forums, and media accountability tracking that bridged technical national climate policy with community priorities.",
     services: ["strategic-communications", "events", "capacity-building-training"],
     industry: "environment-sustainability",
     year: 2024,
@@ -62,26 +53,20 @@ const allCaseStudies: CaseStudy[] = [
       "Facilitated ward-level dialogues with farmers, youth and women's groups.",
       "Trained county communication officers to sustain engagement.",
     ],
-    metrics: [
-      { value: "48", label: "Ward dialogues held" },
-      { value: "9,500", label: "Citizens engaged in person" },
-      { value: "6", label: "Counties with adopted plans" },
-    ],
-    sample: true,
+    metrics: [],
+    publicationStatus: "Illustrative case structure awaiting verified client name, attendance records, and policy adoption figures before live launch.",
   },
 ];
 
 export const caseStudies = published(allCaseStudies);
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
 
-/** SAMPLE: replace with 3+ approved, attributable testimonials. */
 export const testimonials: Testimonial[] = published([
   { quote: "Accessline understood our audiences better than we did. Coverage, sentiment and enquiries all moved in the same quarter.", author: "Head of Corporate Affairs", role: "Corporate Affairs", organisation: "Regional bank", sample: true },
   { quote: "Rigorous, culturally fluent and fast. They turned a complex programme into a story donors and communities both believed.", author: "Country Director", role: "Leadership", organisation: "International NGO", sample: true },
   { quote: "Our spokespeople went from dreading interviews to asking for them.", author: "Communications Manager", role: "Communications", organisation: "Public agency", sample: true },
 ]);
 
-/** CLIENT TO SUPPLY: permitted client logos (SVG). Names render as wordmarks until then. */
 export const clientLogos: ClientLogo[] = published([
   { name: "Partner One", sample: true },
   { name: "Partner Two", sample: true },

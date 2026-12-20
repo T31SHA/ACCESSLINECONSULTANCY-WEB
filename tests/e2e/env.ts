@@ -6,5 +6,6 @@ export const E2E = {
     ALLOW_EMAIL_DRY_RUN: "1",
     LEADS_INBOX: "leads@example.com",
     SANITY_REVALIDATE_SECRET: "e2e-revalidate-secret",
+    SHOW_SAMPLE_CONTENT: "true",
   },
 } as const;
