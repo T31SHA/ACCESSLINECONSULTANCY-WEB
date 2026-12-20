@@ -1,9 +1,9 @@
 import type { Preview } from "@storybook/nextjs-vite";
-import { instrument, instrumentItalic, outfit, plexMono } from "../src/lib/fonts";
+import { bricolage, jakarta } from "../src/lib/fonts";
 import "../src/app/globals.css";
 
 // Theme tokens resolve var(--font-*) at :root, so the font classes belong on <html> (as in the app).
-if (typeof document !== "undefined") document.documentElement.classList.add(instrument.variable, instrumentItalic.variable, outfit.variable, plexMono.variable);
+if (typeof document !== "undefined") document.documentElement.classList.add(bricolage.variable, jakarta.variable);
 
 const preview: Preview = {
   parameters: {
@@ -15,13 +15,16 @@ const preview: Preview = {
   globalTypes: {
     surface: {
       description: "Surface theme",
-      toolbar: { title: "Surface", items: ["sand", "dark", "forest"], dynamicTitle: true },
+      toolbar: { title: "Surface", items: ["paper", "charcoal", "limestone", "terracotta"], dynamicTitle: true },
     },
   },
-  initialGlobals: { surface: "sand" },
+  initialGlobals: { surface: "paper" },
   decorators: [
     (Story, ctx) => {
-      const theme = ctx.globals.surface === "dark" ? "theme-dark" : ctx.globals.surface === "forest" ? "theme-forest" : "";
+      const theme =
+        ctx.globals.surface === "charcoal" ? "theme-charcoal" :
+        ctx.globals.surface === "limestone" ? "theme-limestone" :
+        ctx.globals.surface === "terracotta" ? "theme-terracotta" : "";
       return (
         <div className={`${theme} min-h-dvh bg-[var(--surface)] font-sans text-[var(--fg)]`}>
           <Story />

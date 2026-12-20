@@ -11,7 +11,7 @@ export default function StudioPage() {
         <h1 className="font-display text-3xl font-medium">Content Studio isn&apos;t connected yet</h1>
         <p className="mt-4 text-slate-600">
           Set <code>NEXT_PUBLIC_SANITY_PROJECT_ID</code> and <code>NEXT_PUBLIC_SANITY_DATASET</code>, then redeploy. Until then the site
-          serves the built-in content from <code>src/content</code>. See README → “Editing content”.
+          serves the built-in content from <code>src/content</code>. See README, Editing content.
         </p>
       </main>
     );

@@ -36,5 +36,5 @@ export function Turnstile({ active, onToken }: { active: boolean; onToken: (t: s
     });
   }, [active, onToken]);
   if (!SITE_KEY) return null;
-  return <div ref={ref} className="min-h-0" />;
+  return <div ref={ref} className="min-h-[65px]" />;
 }

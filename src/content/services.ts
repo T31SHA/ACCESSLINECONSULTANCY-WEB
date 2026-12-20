@@ -122,7 +122,7 @@ export const services: Service[] = [
     ],
     process: [
       { title: "Assess", body: "Skills gaps identified through interviews and diagnostics." },
-      { title: "Design", body: "Bespoke curriculum built around real scenarios." },
+      { title: "Design", body: "Bespoke curriculum built around live scenarios." },
       { title: "Deliver", body: "Interactive, on-camera, hands-on sessions." },
       { title: "Evaluate", body: "Pre/post assessment and follow-up coaching." },
     ],

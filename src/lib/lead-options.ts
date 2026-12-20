@@ -12,8 +12,8 @@ export const budgetLabels: Record<(typeof budgetBands)[number], string> = {
 };
 export const timelineLabels: Record<(typeof timelines)[number], string> = {
   asap: "As soon as possible",
-  "1_3_months": "1–3 months",
-  "3_6_months": "3–6 months",
+  "1_3_months": "1 to 3 months",
+  "3_6_months": "3 to 6 months",
   exploring: "Just exploring",
 };
 

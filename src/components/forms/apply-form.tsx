@@ -17,7 +17,7 @@ export function ApplyForm({ jobSlug, jobTitle }: { jobSlug: string; jobTitle: st
 
   if (status.kind === "ok") {
     return (
-      <div role="status" className="rounded-lg border border-forest-700/30 border-l-4 border-l-forest-700 bg-mint-50 p-8">
+      <div role="status" className="border border-terracotta/30 bg-limestone p-8">
         <p className="font-display text-h3 font-medium">Application received.</p>
         <p className="mt-3 text-[var(--fg-muted)]">Thanks for applying for {jobTitle}. We review every application and reply within ten working days.</p>
       </div>
@@ -61,13 +61,13 @@ export function ApplyForm({ jobSlug, jobTitle }: { jobSlug: string; jobTitle: st
         <Field id="ap-li" label="LinkedIn URL"><Input id="ap-li" name="linkedinUrl" type="url" placeholder="https://linkedin.com/in/" /></Field>
       </div>
       <Field id="ap-cv" label="CV" hint="PDF or DOCX, up to 5MB, attached to your application email" error={fileError}>
-        <Input id="ap-cv" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby={fileError ? "ap-cv-error ap-cv-hint" : "ap-cv-hint"} aria-invalid={!!fileError} className="file:mr-4 file:rounded-pill file:border-0 file:bg-forest-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-sand-50" />
+        <Input id="ap-cv" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby={fileError ? "ap-cv-error ap-cv-hint" : "ap-cv-hint"} aria-invalid={!!fileError} className="file:mr-4 file:border-0 file:bg-terracotta file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" />
       </Field>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <Field id="ap-note" label="Why you, why now?"><Textarea id="ap-note" name="coverNote" rows={5} /></Field>
       <Turnstile active={active} onToken={setToken} />
       <p aria-live="polite" className={status.kind === "error" ? "text-sm font-medium text-[#B42318]" : "text-sm text-[var(--fg-muted)]"}>{status.message}</p>
-      <div><Button type="submit" size="lg" withArrow disabled={status.kind === "loading"}>Submit application</Button></div>
+      <div><Button type="submit" size="lg" disabled={status.kind === "loading"}>Submit application</Button></div>
     </form>
   );
 }

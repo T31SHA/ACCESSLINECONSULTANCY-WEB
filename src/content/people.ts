@@ -24,7 +24,7 @@ export const culture = [
   { title: "Africa first", body: "We tell African stories from African perspectives." },
   { title: "Outcomes over output", body: "We measure what changed, not what we shipped." },
   { title: "Craft and candour", body: "High standards, honest feedback, no ego." },
-  { title: "Grow here", body: "Training budgets, mentorship and real responsibility early." },
+  { title: "Grow here", body: "Training budgets, mentorship and responsibility early." },
 ] as const;
 
 /** SAMPLE roles: replace with live vacancies from the CMS. */

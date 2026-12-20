@@ -13,9 +13,9 @@ export const Buttons: StoryObj = {
       <Button>Primary</Button>
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>
-      <ButtonLink href="/work" variant="arrow">Arrow link</ButtonLink>
-      <Button size="lg" withArrow>Large with arrow</Button>
-      <Magnetic><ButtonLink href="/contact" size="lg" withArrow>Magnetic CTA</ButtonLink></Magnetic>
+      <ButtonLink href="/work" variant="arrow">Text action</ButtonLink>
+      <Button size="lg">Large primary</Button>
+      <Magnetic><ButtonLink href="/contact" size="lg">Magnetic CTA</ButtonLink></Magnetic>
       <Button disabled>Disabled</Button>
     </div>
   ),

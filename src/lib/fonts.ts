@@ -1,40 +1,24 @@
-import localFont from "next/font/local";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 
-// Self-hosted, vendored WOFF2 (OFL; latin subset). No font CDN at runtime.
-// Instrument Serif: high-contrast display, regular + italic. Outfit: geometric UI sans.
-// IBM Plex Mono: figures and data only.
-export const instrument = localFont({
-  src: "../fonts/instrument-serif-latin-400.woff2",
-  weight: "400",
+// Self-hosted at build time by next/font. No runtime Google Fonts requests, so CSP stays font-src 'self'.
+export const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   style: "normal",
-  variable: "--font-instrument",
+  variable: "--font-bricolage",
   display: "swap",
   preload: true,
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: false,
+  fallback: ["Bricolage Grotesque Fallback", "Liberation Sans", "Arimo", "Arial", "sans-serif"],
 });
-export const instrumentItalic = localFont({
-  src: "../fonts/instrument-serif-latin-400-italic.woff2",
-  weight: "400",
-  style: "italic",
-  variable: "--font-instrument-italic",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: "Times New Roman",
-});
-export const outfit = localFont({
-  src: "../fonts/outfit-latin-var.woff2",
-  weight: "100 900",
-  variable: "--font-outfit",
+
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: "normal",
+  variable: "--font-jakarta",
   display: "swap",
   preload: true,
-  adjustFontFallback: "Arial",
-});
-export const plexMono = localFont({
-  src: [
-    { path: "../fonts/ibm-plex-mono-latin-400.woff2", weight: "400" },
-    { path: "../fonts/ibm-plex-mono-latin-500.woff2", weight: "500" },
-  ],
-  variable: "--font-plex-mono",
-  display: "swap",
-  preload: false,
+  adjustFontFallback: false,
+  fallback: ["Plus Jakarta Sans Fallback", "Liberation Sans", "Arimo", "Arial", "sans-serif"],
 });

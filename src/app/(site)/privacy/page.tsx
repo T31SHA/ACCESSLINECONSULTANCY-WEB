@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Privacy", path: "/privacy" }]} title="Privacy policy" lede="Last updated: November 2026" />
-      <article className="container-site prose-site pb-[var(--section-y)]">
+      <article className="container-site prose-site bg-paper py-16">
         <p>{site.legalName} (&ldquo;we&rdquo;) is the data controller for personal data collected through this website. We process personal data in accordance with the Kenya Data Protection Act, 2019.</p>
         <h2>What we collect</h2>
         <ul>

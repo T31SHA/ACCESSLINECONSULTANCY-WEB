@@ -2,20 +2,21 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getJob } from "@/lib/content";
 import { site } from "@/content/site";
 import { applicationSchema, CV_MAX_BYTES, CV_TYPES } from "@/lib/careers-schema";
+import { matchesMagic, readCvBytes } from "@/lib/cv";
 import { emailConfigured, notifyInbox, type Attachment } from "@/lib/server/email";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
+import { clientIp, formProtectionReady, sameOrigin } from "@/lib/server/request-guard";
 
 export const runtime = "nodejs";
 
 const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v : undefined);
 
-/** Job application (multipart/form-data) → email to LEADS_INBOX with the CV attached (optional). No database. */
 export async function POST(req: NextRequest) {
-  const origin = req.headers.get("origin") ?? req.headers.get("referer");
-  if (origin) { try { const actual = new URL(origin).origin; const expected = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin : req.nextUrl.origin; if (actual !== expected && actual !== req.nextUrl.origin && !(process.env.NODE_ENV !== "production" && actual === "http://localhost:3000")) return NextResponse.json({ error: "Invalid request." }, { status: 403 }); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 403 }); } }
+  if (!formProtectionReady()) return NextResponse.json({ error: "Applications are temporarily unavailable." }, { status: 503 });
+  if (!sameOrigin(req)) return NextResponse.json({ error: "Invalid request." }, { status: 403 });
   if (Number(req.headers.get("content-length") ?? 0) > CV_MAX_BYTES + 32_768) return NextResponse.json({ error: "CV must be 5MB or smaller." }, { status: 413 });
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? null;
+  const ip = clientIp(req);
   if (!(await rateLimit(`apply:${ip ?? "anon"}`)).success) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
 
   const form = await req.formData().catch(() => null);
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
   });
   if (!parsed.success) return NextResponse.json({ error: "Please check your details.", fieldErrors: parsed.error.flatten().fieldErrors }, { status: 422 });
   const { turnstileToken, website, ...d } = parsed.data;
-  if (website) return NextResponse.json({ ok: true }); // honeypot
+  if (website) return NextResponse.json({ ok: true });
 
   const job = await getJob(d.jobSlug);
   if (!job) return NextResponse.json({ error: "Invalid application." }, { status: 400 });
@@ -44,9 +45,11 @@ export async function POST(req: NextRequest) {
     if (!(cv.type in CV_TYPES)) return NextResponse.json({ error: "CV must be a PDF or DOCX file." }, { status: 422 });
     const ext = CV_TYPES[cv.type as keyof typeof CV_TYPES];
     if (!cv.name.toLowerCase().endsWith(`.${ext}`)) return NextResponse.json({ error: "CV extension does not match its file type." }, { status: 422 });
-    if (cv.size > CV_MAX_BYTES) return NextResponse.json({ error: "CV must be 5MB or smaller." }, { status: 422 });
+    const read = await readCvBytes(cv);
+    if (!read.ok) return NextResponse.json({ error: read.error }, { status: 422 });
+    if (!matchesMagic(read.bytes, ext)) return NextResponse.json({ error: "CV file contents do not match a PDF or DOCX document." }, { status: 422 });
     const safeName = d.fullName.replace(/[^\w-]+/g, "-").slice(0, 60) || "applicant";
-    attachments.push({ filename: `CV-${safeName}.${ext}`, content: Buffer.from(await cv.arrayBuffer()), contentType: cv.type });
+    attachments.push({ filename: `CV-${safeName}.${ext}`, content: Buffer.from(read.bytes), contentType: cv.type });
   }
 
   if (!emailConfigured()) {

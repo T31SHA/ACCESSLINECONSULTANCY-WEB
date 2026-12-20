@@ -12,8 +12,8 @@ const limiter =
       })
     : null;
 
-/** 5 submissions / 10 min per IP + route. No-op without Upstash env. */
+/** 5 submissions / 10 min per IP + route. Production fails closed without Upstash. */
 export async function rateLimit(key: string) {
-  if (!limiter) return { success: true };
+  if (!limiter) return { success: process.env.NODE_ENV !== "production" || (process.env.EMAIL_DRY_RUN === "1" && process.env.ALLOW_EMAIL_DRY_RUN === "1") };
   return limiter.limit(key);
 }

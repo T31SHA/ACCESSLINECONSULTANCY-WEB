@@ -42,6 +42,7 @@ export type CaseStudy = {
   approach: string[];
   metrics: { value: string; label: string }[];
   quote?: { text: string; author: string; role: string };
+  publicationStatus?: string;
   /** true until the client supplies and approves the real case study */
   sample?: boolean;
 };
@@ -91,6 +92,9 @@ export type Testimonial = { quote: string; author: string; role: string; organis
 
 export type ClientLogo = { name: string; src?: string; sample?: boolean };
 
-/** Launch gate: set HIDE_SAMPLE_CONTENT=true to strip unapproved sample entries. */
+/**
+ * Sample content is hidden by default so production never shows placeholder partners, stats or bios
+ * even if HIDE_SAMPLE_CONTENT is unset. Opt in with SHOW_SAMPLE_CONTENT=true for preview.
+ */
 export const published = <T extends { sample?: boolean }>(items: T[]): T[] =>
-  process.env.HIDE_SAMPLE_CONTENT === "true" ? items.filter((i) => !i.sample) : items;
+  process.env.SHOW_SAMPLE_CONTENT === "true" ? items : items.filter((i) => !i.sample);

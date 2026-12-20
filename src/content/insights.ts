@@ -31,7 +31,7 @@ export const posts: Post[] = published([
     sample: true,
     body: [
       { heading: "The awareness trap", paragraphs: ["Most audiences already know the message. Knowledge is rarely the barrier; cost, norms and access usually are."] },
-      { heading: "Start with barriers", paragraphs: ["Formative research identifies the real obstacles, and the motivators that outweigh them."] },
+      { heading: "Start with barriers", paragraphs: ["Formative research identifies the obstacles, and the motivators that outweigh them."] },
     ],
   },
   {

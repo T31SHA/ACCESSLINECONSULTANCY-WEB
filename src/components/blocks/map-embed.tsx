@@ -9,27 +9,24 @@ export function MapEmbed() {
   const [load, setLoad] = useState(false);
   const q = encodeURIComponent(`Ecobank Towers, Nairobi, Kenya`);
   return (
-    <div className="duotone relative aspect-[4/3] overflow-hidden rounded-lg">
+    <div className="relative aspect-[4/3] overflow-hidden bg-charcoal">
       {load ? (
         <iframe
           title={`Map showing ${site.name} at ${site.address.street}`}
           src={`https://www.google.com/maps?q=${q}&output=embed`}
-          className="absolute inset-0 h-full w-full border-0 [filter:none]"
+          className="absolute inset-0 h-full w-full border-0"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
       ) : (
-        <>
-          <div aria-hidden className="topo topo-cover absolute inset-0 text-sand-50 opacity-40" />
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-6 text-center text-sand-50">
-            <MapPin aria-hidden strokeWidth={1.5} className="size-10 text-accent-400" />
-            <p className="font-display text-xl font-medium">{site.address.street}</p>
-            <button type="button" onClick={() => setLoad(true)} className="min-h-11 rounded-pill bg-sand-50 px-5 font-semibold text-ink-950 hover:bg-white">
-              Load interactive map
-            </button>
-            <p className="text-xs text-mint-200">Loads Google Maps, which may set cookies.</p>
-          </div>
-        </>
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-6 text-center text-ink-on-dark">
+          <MapPin aria-hidden strokeWidth={1.5} className="size-10 text-ochre" />
+          <p className="font-display text-xl font-medium">{site.address.street}</p>
+          <button type="button" onClick={() => setLoad(true)} className="btn btn-terracotta">
+            Load interactive map
+          </button>
+          <p className="text-xs text-ink-on-dark-muted">Loads Google Maps, which may set cookies.</p>
+        </div>
       )}
     </div>
   );
