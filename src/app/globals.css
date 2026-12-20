@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/* Metric-matched local fallbacks. next/font defaults to local(Arial), which is missing on many Linux images and lets headings wrap onto an extra line before the webfont swaps in. */
+@font-face {
+  font-family: "Bricolage Grotesque Fallback";
+  src: local("Liberation Sans"), local("Arimo"), local("Arial");
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 96%;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Liberation Sans"), local("Arimo"), local("Arial");
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
+}
+
 /* Accessline v3 studio system: Charcoal, Terracotta, Limestone, Paper White. Zero green. */
 @theme {
   --color-charcoal: #141210;

@@ -8,7 +8,8 @@ export const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   display: "swap",
   preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: false,
+  fallback: ["Bricolage Grotesque Fallback", "Liberation Sans", "Arimo", "Arial", "sans-serif"],
 });
 
 export const jakarta = Plus_Jakarta_Sans({
@@ -18,5 +19,6 @@ export const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
   preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: false,
+  fallback: ["Plus Jakarta Sans Fallback", "Liberation Sans", "Arimo", "Arial", "sans-serif"],
 });
